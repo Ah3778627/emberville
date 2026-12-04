@@ -1058,7 +1058,7 @@
       margin-top: 3px;
     }
 
-    /* Compact Leaderboard (Firebase RTDB + localStorage fallback) */
+    /* Compact Leaderboard (Supabase REST + localStorage fallback) */
     .lb-box {
       margin: 10px 0 12px;
       padding: 9px 11px;
@@ -1117,8 +1117,13 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      max-height: 120px;
+      max-height: 136px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .lb-list.lb-modal-list {
+      max-height: min(330px, 46dvh);
     }
 
     .lb-row {
@@ -1127,10 +1132,25 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 11px;
-      padding: 4px 6px;
+      padding: 5px 8px;
       border-radius: 5px;
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(255, 255, 255, 0.03);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .lb-row-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .lb-row-stats {
+      flex: 0 0 auto;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     .lb-row.highlight {
@@ -1141,12 +1161,17 @@
     .lb-empty {
       font-size: 11px;
       color: var(--muted);
-      padding: 4px 0;
+      padding: 6px 0;
+      text-align: center;
     }
 
     @media (max-width: 560px) {
       .relic-grid {
         grid-template-columns: 1fr;
+      }
+      .lb-row {
+        font-size: 10.5px;
+        padding: 5px 6px;
       }
     }
 
@@ -1366,12 +1391,8 @@
           <div class="relic-grid" id="startBountyGrid"></div>
         </div>
 
-        <div class="lb-box" id="startLbBox" style="display:none;">
-          <div class="lb-head">
-            <span class="lb-title">Top Runners</span>
-            <span class="lb-source" id="startLbSource">Local Cache</span>
-          </div>
-          <div class="lb-list" id="startLbList"></div>
+        <div class="lb-name-row" style="margin-bottom:10px;">
+          <input type="text" class="lb-input" id="startRunnerName" maxlength="16" placeholder="Runner Callsign" aria-label="Runner Callsign" />
         </div>
 
         <div class="modal-actions">
@@ -1488,7 +1509,27 @@
         </div>
 
         <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="btnGameOverLb">Top 15</button>
           <button type="button" class="btn-primary" id="btnGameOverRestart">Restart Run (R)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Leaderboard Modal (Top 15 Runs) -->
+    <div class="overlay" id="overlayLeaderboard" role="dialog" aria-modal="true" aria-label="Global Leaderboard">
+      <div class="modal">
+        <div class="modal-kicker">Top 15 Runs · Ranked by Stage &amp; Kills</div>
+        <h2 class="modal-title">Leaderboard</h2>
+        <div class="lb-box" style="margin-top:8px;">
+          <div class="lb-head">
+            <span class="lb-title">Hall of Runners</span>
+            <span class="lb-source" id="lbModalSource">Supabase</span>
+          </div>
+          <div class="lb-list lb-modal-list" id="lbModalList"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="btnRefreshLb">Refresh</button>
+          <button type="button" class="btn-primary" id="btnCloseLb">Close</button>
         </div>
       </div>
     </div>
@@ -1497,6 +1538,9 @@
   <script>
     (() => {
       'use strict';
+
+      const SUPABASE_URL = "https://lcuauamdkorkfbdurrpt.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_mqDL9wM9CQBCXHAJ-0azRQ_aiFgdHOi";
 
       const TILE = 40;
       const MAP_ROWS = 14;
@@ -1557,15 +1601,12 @@
         DOUBLE_HAZARDS: { id: 'DOUBLE_HAZARDS', label: 'Hellfire', desc: 'Double spikes & extra Mercs', reward: '+150% Coins & 2× Pts', coinMult: 2.5, scoreMult: 2 }
       };
 
-      // Optional Firebase Realtime Database endpoint (e.g. "https://your-project-default-rtdb.firebaseio.com")
-      // Automatically uses Firebase RTDB REST API when configured and falls back cleanly to localStorage.
-      const FIREBASE_RTDB_URL = (typeof window.EMBERVALE_FIREBASE_URL === 'string' ? window.EMBERVALE_FIREBASE_URL : '').replace(/\/+$/, '');
       const LB_STORAGE_KEY = 'embervale_leaderboard_v1';
       const LB_NAME_KEY = 'embervale_runner_name_v1';
 
       class LeaderboardService {
         constructor() {
-          this.source = FIREBASE_RTDB_URL ? 'Firebase RTDB' : 'Local Cache';
+          this.source = (SUPABASE_URL && SUPABASE_ANON_KEY) ? 'Supabase' : 'Local Cache';
           this.entries = this._readLocal();
         }
 
@@ -1585,6 +1626,17 @@
           } catch {}
         }
 
+        _sortEntries(list) {
+          return [...list]
+            .filter((e) => e && typeof e.stage === 'number')
+            .map((e) => ({
+              name: String(e.name || 'Runner').trim().slice(0, 16) || 'Runner',
+              stage: Math.max(1, Math.round(Number(e.stage) || 1)),
+              kills: Math.max(0, Math.round(Number(e.kills) || 0))
+            }))
+            .sort((a, b) => (b.stage - a.stage) || (b.kills - a.kills));
+        }
+
         getSavedName() {
           try {
             return localStorage.getItem(LB_NAME_KEY) || 'Runner';
@@ -1595,67 +1647,78 @@
 
         saveName(name) {
           try {
-            localStorage.setItem(LB_NAME_KEY, (name || 'Runner').slice(0, 16));
+            localStorage.setItem(LB_NAME_KEY, (name || 'Runner').trim().slice(0, 16) || 'Runner');
           } catch {}
         }
 
-        async fetchTop(limit = 8) {
-          if (FIREBASE_RTDB_URL && typeof fetch === 'function') {
+        async fetchTop(limit = 15) {
+          if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
             try {
               const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-              const timer = ctrl ? setTimeout(() => ctrl.abort(), 3200) : null;
-              const res = await fetch(`${FIREBASE_RTDB_URL}/leaderboard.json`, ctrl ? { signal: ctrl.signal } : undefined);
+              const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+              const res = await fetch(
+                `${SUPABASE_URL}/rest/v1/leaderboard?select=*&order=stage.desc,kills.desc&limit=${limit}`,
+                {
+                  method: 'GET',
+                  headers: {
+                    apikey: SUPABASE_ANON_KEY,
+                    Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+                  },
+                  ...(ctrl ? { signal: ctrl.signal } : {})
+                }
+              );
               if (timer) clearTimeout(timer);
               if (res.ok) {
                 const data = await res.json();
-                const remote = data ? Object.values(data).filter((e) => e && typeof e.score === 'number') : [];
-                remote.sort((a, b) => b.score - a.score || b.stage - a.stage);
-                this.entries = remote.slice(0, limit);
-                this.source = 'Firebase RTDB';
+                const remote = this._sortEntries(Array.isArray(data) ? data : []).slice(0, limit);
+                this.entries = remote;
+                this.source = 'Supabase';
                 this._writeLocal(this.entries);
                 return { entries: this.entries, source: this.source };
               }
             } catch {}
           }
           this.source = 'Local Cache';
-          this.entries = this._readLocal().sort((a, b) => b.score - a.score || b.stage - a.stage).slice(0, limit);
+          this.entries = this._sortEntries(this._readLocal()).slice(0, limit);
           return { entries: this.entries, source: this.source };
         }
 
-        async submitScore(name, score, stage) {
+        async submitRun(name, stage, kills) {
           const cleanName = String(name || 'Runner').trim().slice(0, 16) || 'Runner';
           this.saveName(cleanName);
           const entry = {
             name: cleanName,
-            score: Math.max(0, Math.round(score)),
-            stage: Math.max(1, Math.round(stage)),
-            ts: Date.now()
+            stage: Math.max(1, Math.round(Number(stage) || 1)),
+            kills: Math.max(0, Math.round(Number(kills) || 0))
           };
 
-          const local = this._readLocal();
-          local.push(entry);
-          local.sort((a, b) => b.score - a.score || b.stage - a.stage);
-          this._writeLocal(local.slice(0, 15));
+          const local = this._sortEntries([...this._readLocal(), entry]).slice(0, 15);
+          this._writeLocal(local);
 
-          if (FIREBASE_RTDB_URL && typeof fetch === 'function') {
+          if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
             try {
               const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-              const timer = ctrl ? setTimeout(() => ctrl.abort(), 3200) : null;
-              const res = await fetch(`${FIREBASE_RTDB_URL}/leaderboard.json`, {
+              const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+              const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                  'Content-Type': 'application/json',
+                  apikey: SUPABASE_ANON_KEY,
+                  Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                  Prefer: 'return=minimal'
+                },
                 body: JSON.stringify(entry),
                 ...(ctrl ? { signal: ctrl.signal } : {})
               });
               if (timer) clearTimeout(timer);
               if (res.ok) {
-                return await this.fetchTop(8);
+                return await this.fetchTop(15);
               }
             } catch {}
           }
 
           this.source = 'Local Cache';
-          this.entries = local.slice(0, 8);
+          this.entries = local;
           return { entries: this.entries, source: this.source };
         }
       }
@@ -5199,6 +5262,7 @@
 
           this.state = 'START';
           this.previousStateBeforeSettings = 'PLAYING';
+          this.previousStateBeforeLeaderboard = 'START';
           this.stage = 1;
           this.seed = Math.floor(1000 + Math.random() * 8999);
           this.score = 0;
@@ -5216,6 +5280,7 @@
           this.nextStageBounty = 'NONE';
           this.activeBounty = BOUNTIES.NONE;
           this.scoreSubmittedForRun = false;
+          this.lastSubmittedRun = null;
 
           this.projectiles = [];
           this.enemyFireballs = [];
@@ -5313,7 +5378,8 @@
             START: document.getElementById('overlayStart'),
             SHOP: document.getElementById('overlayShop'),
             SETTINGS: document.getElementById('overlaySettings'),
-            GAME_OVER: document.getElementById('overlayGameOver')
+            GAME_OVER: document.getElementById('overlayGameOver'),
+            LEADERBOARD: document.getElementById('overlayLeaderboard')
           };
 
           this.ui = {
@@ -5335,9 +5401,7 @@
             startSeedLabel: document.getElementById('startSeedLabel'),
             startBountyStatus: document.getElementById('startBountyStatus'),
             startBountyGrid: document.getElementById('startBountyGrid'),
-            startLbBox: document.getElementById('startLbBox'),
-            startLbSource: document.getElementById('startLbSource'),
-            startLbList: document.getElementById('startLbList'),
+            startRunnerName: document.getElementById('startRunnerName'),
             shopBountyStatus: document.getElementById('shopBountyStatus'),
             shopBountyGrid: document.getElementById('shopBountyGrid'),
             settingsLevelLabel: document.getElementById('settingsLevelLabel'),
@@ -5355,7 +5419,9 @@
             goLbSource: document.getElementById('goLbSource'),
             goLbList: document.getElementById('goLbList'),
             runnerNameInput: document.getElementById('runnerNameInput'),
-            btnSaveScore: document.getElementById('btnSaveScore')
+            btnSaveScore: document.getElementById('btnSaveScore'),
+            lbModalSource: document.getElementById('lbModalSource'),
+            lbModalList: document.getElementById('lbModalList')
           };
 
           document.getElementById('btnDismissRotate').addEventListener('click', () => {
@@ -5367,27 +5433,59 @@
           document.getElementById('btnStart').addEventListener('click', startAction);
           document.getElementById('btnGameOverRestart').addEventListener('click', startAction);
 
-          document.getElementById('btnToggleStartLb').addEventListener('click', () => {
-            const box = this.ui.startLbBox;
-            const opening = box.style.display === 'none';
-            box.style.display = opening ? 'block' : 'none';
-            if (opening) this._refreshLeaderboard(this.ui.startLbList, this.ui.startLbSource);
+          const savedCallsign = this.leaderboard.getSavedName();
+          if (this.ui.startRunnerName) this.ui.startRunnerName.value = savedCallsign;
+          if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = savedCallsign;
+
+          const syncCallsignInputs = (val, sourceEl) => {
+            this.leaderboard.saveName(val);
+            if (sourceEl !== this.ui.startRunnerName && this.ui.startRunnerName) {
+              this.ui.startRunnerName.value = val;
+            }
+            if (sourceEl !== this.ui.runnerNameInput && this.ui.runnerNameInput) {
+              this.ui.runnerNameInput.value = val;
+            }
+            if (sourceEl === this.ui.runnerNameInput && this.ui.btnSaveScore) {
+              this.ui.btnSaveScore.disabled = false;
+              this.ui.btnSaveScore.textContent = 'Submit';
+            }
+          };
+
+          this.ui.startRunnerName?.addEventListener('input', (e) => {
+            syncCallsignInputs(e.target.value, this.ui.startRunnerName);
+          });
+          this.ui.runnerNameInput?.addEventListener('input', (e) => {
+            syncCallsignInputs(e.target.value, this.ui.runnerNameInput);
           });
 
-          if (this.ui.runnerNameInput) {
-            this.ui.runnerNameInput.value = this.leaderboard.getSavedName();
-          }
+          document.getElementById('btnToggleStartLb').addEventListener('click', () => {
+            this.sound.unlock();
+            this._openLeaderboard('START');
+          });
+          document.getElementById('btnGameOverLb')?.addEventListener('click', () => {
+            this.sound.unlock();
+            this._openLeaderboard('GAME_OVER');
+          });
+          document.getElementById('btnRefreshLb')?.addEventListener('click', () => {
+            this.sound.unlock();
+            this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun);
+          });
+          document.getElementById('btnCloseLb')?.addEventListener('click', () => {
+            this.sound.unlock();
+            this._setState(this.previousStateBeforeLeaderboard || 'START');
+          });
 
           if (this.ui.btnSaveScore) {
             this.ui.btnSaveScore.addEventListener('click', async () => {
-              if (this.scoreSubmittedForRun) return;
-              this.scoreSubmittedForRun = true;
+              const name = (this.ui.runnerNameInput?.value || 'Runner').trim().slice(0, 16) || 'Runner';
               this.ui.btnSaveScore.disabled = true;
+              this.ui.btnSaveScore.textContent = 'Saving...';
+              this.lastSubmittedRun = { name, stage: this.stage, kills: this.runKills };
+              const res = await this.leaderboard.submitRun(name, this.stage, this.runKills);
+              this.scoreSubmittedForRun = true;
               this.ui.btnSaveScore.textContent = 'Saved';
-              const name = this.ui.runnerNameInput?.value || 'Runner';
-              const res = await this.leaderboard.submitScore(name, this.score, this.stage);
-              this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.score);
-              this._renderLeaderboardList(this.ui.startLbList, this.ui.startLbSource, res.entries, res.source, this.score);
+              this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.lastSubmittedRun);
+              this._renderLeaderboardList(this.ui.lbModalList, this.ui.lbModalSource, res.entries, res.source, this.lastSubmittedRun);
             });
           }
 
@@ -5484,21 +5582,36 @@
           });
         }
 
-        async _refreshLeaderboard(listEl, sourceEl) {
-          const res = await this.leaderboard.fetchTop(8);
-          this._renderLeaderboardList(listEl, sourceEl, res.entries, res.source);
+        async _openLeaderboard(fromState = this.state) {
+          this.previousStateBeforeLeaderboard = fromState;
+          this._setState('LEADERBOARD');
+          if (this.ui.lbModalList) {
+            this.ui.lbModalList.innerHTML = '<div class="lb-empty">Loading Top 15 runs...</div>';
+          }
+          await this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun);
         }
 
-        _renderLeaderboardList(listEl, sourceEl, entries, source, highlightScore = null) {
+        async _refreshLeaderboard(listEl, sourceEl, highlightEntry = null) {
+          const res = await this.leaderboard.fetchTop(15);
+          this._renderLeaderboardList(listEl, sourceEl, res.entries, res.source, highlightEntry);
+        }
+
+        _renderLeaderboardList(listEl, sourceEl, entries, source, highlightEntry = null) {
           if (!listEl) return;
           if (sourceEl) sourceEl.textContent = source || 'Local Cache';
           if (!entries || entries.length === 0) {
             listEl.innerHTML = '<div class="lb-empty">No runs recorded yet. Set the pace!</div>';
             return;
           }
+          let highlighted = false;
           listEl.innerHTML = entries.map((e, idx) => {
-            const hl = highlightScore !== null && e.score === highlightScore ? ' highlight' : '';
-            return `<div class="lb-row${hl}"><span>#${idx + 1} ${this._escapeHtml(e.name)}</span><span>Stg ${e.stage} · ${String(e.score).padStart(4, '0')}</span></div>`;
+            const isMatch = !highlighted && highlightEntry &&
+              e.name === highlightEntry.name &&
+              e.stage === highlightEntry.stage &&
+              e.kills === highlightEntry.kills;
+            if (isMatch) highlighted = true;
+            const hl = isMatch ? ' highlight' : '';
+            return `<div class="lb-row${hl}"><span class="lb-row-name">#${idx + 1} ${this._escapeHtml(e.name)}</span><span class="lb-row-stats">Stage ${e.stage} · ${e.kills} Kills</span></div>`;
           }).join('');
         }
 
@@ -5551,12 +5664,25 @@
             this.ui.goStage.textContent = this.stage;
             this.ui.goKills.textContent = this.runKills;
             this.ui.goEscapes.textContent = this.runEscapes;
-            this.scoreSubmittedForRun = false;
-            if (this.ui.btnSaveScore) {
-              this.ui.btnSaveScore.disabled = false;
-              this.ui.btnSaveScore.textContent = 'Submit';
+            if (!this.scoreSubmittedForRun) {
+              this.scoreSubmittedForRun = true;
+              const callsign = (this.ui.runnerNameInput?.value || this.ui.startRunnerName?.value || this.leaderboard.getSavedName() || 'Runner').trim().slice(0, 16) || 'Runner';
+              if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = callsign;
+              this.lastSubmittedRun = { name: callsign, stage: this.stage, kills: this.runKills };
+              if (this.ui.btnSaveScore) {
+                this.ui.btnSaveScore.disabled = true;
+                this.ui.btnSaveScore.textContent = 'Saving...';
+              }
+              this.leaderboard.submitRun(callsign, this.stage, this.runKills).then((res) => {
+                if (this.ui.btnSaveScore) {
+                  this.ui.btnSaveScore.disabled = true;
+                  this.ui.btnSaveScore.textContent = 'Saved';
+                }
+                this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.lastSubmittedRun);
+              });
+            } else {
+              this._refreshLeaderboard(this.ui.goLbList, this.ui.goLbSource, this.lastSubmittedRun);
             }
-            this._refreshLeaderboard(this.ui.goLbList, this.ui.goLbSource);
           } else if (nextState === 'START') {
             this._syncStartUI();
           }
@@ -5719,6 +5845,8 @@
           this.runKills = 0;
           this.runEscapes = 0;
           this.deathReason = '';
+          this.scoreSubmittedForRun = false;
+          this.lastSubmittedRun = null;
           this.pendingUnlocks = [];
           this.announcedMechanics = { enrage: false, modifiers: false, mercs: false, lavaDome: false, flies: false, voidTier: false, blackout: false };
           this.nextStageBounty = this.selectedStartBounty || 'NONE';
@@ -6074,6 +6202,9 @@
               return true;
             } else if (this.state === 'SETTINGS') {
               this._setState(this.previousStateBeforeSettings || 'PLAYING');
+              return true;
+            } else if (this.state === 'LEADERBOARD') {
+              this._setState(this.previousStateBeforeLeaderboard || 'START');
               return true;
             }
           }
