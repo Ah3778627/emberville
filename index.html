@@ -1126,36 +1126,72 @@
       max-height: min(330px, 46dvh);
     }
 
-    .lb-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
-      padding: 5px 8px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.03);
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
     }
 
-    .lb-row-name {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .lb-table thead th {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: right;
+      z-index: 1;
+    }
+
+    .lb-table thead th.col-rank,
+    .lb-table thead th.col-name {
+      text-align: left;
+    }
+
+    .lb-table tbody tr {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .lb-table tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .lb-table tbody tr.highlight {
+      background: rgba(245, 158, 11, 0.16);
+      outline: 1px solid rgba(245, 158, 11, 0.42);
+    }
+
+    .lb-table td {
+      padding: 5px 6px;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      text-align: right;
+      color: var(--muted);
+    }
+
+    .lb-table td.col-rank {
+      text-align: left;
+      color: var(--muted);
+      width: 28px;
+    }
+
+    .lb-table td.col-name {
+      text-align: left;
       color: var(--text);
       font-weight: 600;
+      max-width: 118px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .lb-row-stats {
-      flex: 0 0 auto;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .lb-row.highlight {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+    .lb-table td.col-score {
+      color: var(--amber, #fbbf24);
+      font-weight: 700;
     }
 
     .lb-empty {
@@ -1165,13 +1201,58 @@
       text-align: center;
     }
 
+    .lb-warn {
+      font-size: 11px;
+      line-height: 1.35;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .lb-notice {
+      font-size: 10.5px;
+      line-height: 1.35;
+      padding: 5px 8px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      text-align: left;
+    }
+
+    .lb-notice.info {
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .lb-notice.warn {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .lb-notice.error {
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.36);
+    }
+
     @media (max-width: 560px) {
       .relic-grid {
         grid-template-columns: 1fr;
       }
-      .lb-row {
-        font-size: 10.5px;
-        padding: 5px 6px;
+      .lb-table {
+        font-size: 10px;
+      }
+      .lb-table th,
+      .lb-table td {
+        padding: 4px 4px;
+      }
+      .lb-table td.col-name {
+        max-width: 84px;
       }
     }
 
@@ -1391,9 +1472,10 @@
           <div class="relic-grid" id="startBountyGrid"></div>
         </div>
 
-        <div class="lb-name-row" style="margin-bottom:10px;">
+        <div class="lb-name-row" style="margin-bottom:6px;">
           <input type="text" class="lb-input" id="startRunnerName" maxlength="16" placeholder="Runner Callsign" aria-label="Runner Callsign" />
         </div>
+        <div class="lb-warn" id="startNameWarn" role="status" aria-live="polite" style="display:none;"></div>
 
         <div class="modal-actions">
           <button type="button" class="btn-ghost" id="btnToggleStartLb">Leaderboard</button>
@@ -1505,6 +1587,7 @@
             <input type="text" class="lb-input" id="runnerNameInput" maxlength="16" placeholder="Runner Callsign" aria-label="Runner Callsign" />
             <button type="button" class="btn-ghost" id="btnSaveScore">Submit</button>
           </div>
+          <div class="lb-notice info" id="goLbNotice" style="display:none;"></div>
           <div class="lb-list" id="goLbList"></div>
         </div>
 
@@ -1518,13 +1601,14 @@
     <!-- Global Leaderboard Modal (Top 15 Runs) -->
     <div class="overlay" id="overlayLeaderboard" role="dialog" aria-modal="true" aria-label="Global Leaderboard">
       <div class="modal">
-        <div class="modal-kicker">Top 15 Runs · Ranked by Stage &amp; Kills</div>
+        <div class="modal-kicker">Top 15 Runs · Ranked by Score &amp; Stage</div>
         <h2 class="modal-title">Leaderboard</h2>
         <div class="lb-box" style="margin-top:8px;">
           <div class="lb-head">
             <span class="lb-title">Hall of Runners</span>
             <span class="lb-source" id="lbModalSource">Supabase</span>
           </div>
+          <div class="lb-notice warn" id="lbModalNotice" style="display:none;"></div>
           <div class="lb-list lb-modal-list" id="lbModalList"></div>
         </div>
         <div class="modal-actions">
@@ -1610,6 +1694,55 @@
           this.entries = this._readLocal();
         }
 
+        normalizeName(name) {
+          const trimmed = String(name || '').trim().slice(0, 16);
+          return trimmed || 'Runner';
+        }
+
+        _headers(extra = {}) {
+          return {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+            ...extra
+          };
+        }
+
+        _calcFallbackScore(stage, kills) {
+          return Math.max(0, Math.round(stage * 1000 + kills * 50));
+        }
+
+        _normalizeRow(row) {
+          const stage = Math.max(1, Math.round(Number(row?.stage) || 1));
+          const kills = Math.max(0, Math.round(Number(row?.kills) || 0));
+          const rawScore = Number(row?.score);
+          const score = Number.isFinite(rawScore) ? Math.max(0, Math.round(rawScore)) : this._calcFallbackScore(stage, kills);
+          return {
+            id: row?.id,
+            name: this.normalizeName(row?.name),
+            stage,
+            kills,
+            score
+          };
+        }
+
+        _isBetterRun(newRun, oldRun) {
+          if (newRun.score !== oldRun.score) return newRun.score > oldRun.score;
+          if (newRun.stage !== oldRun.stage) return newRun.stage > oldRun.stage;
+          return newRun.kills > oldRun.kills;
+        }
+
+        _beatsExistingRecord(newRun, oldRun) {
+          return newRun.score > oldRun.score ||
+            newRun.stage > oldRun.stage ||
+            (newRun.score === oldRun.score && newRun.stage === oldRun.stage && newRun.kills > oldRun.kills);
+        }
+
+        _formatHttpError(context, res, bodyText) {
+          const statusPart = `HTTP ${res.status}${res.statusText ? ' ' + res.statusText : ''}`.trim();
+          const detail = String(bodyText || '').trim().replace(/\s+/g, ' ').slice(0, 180);
+          return detail ? `${context}: ${statusPart} — ${detail}` : `${context}: ${statusPart}`;
+        }
+
         _readLocal() {
           try {
             const raw = localStorage.getItem(LB_STORAGE_KEY);
@@ -1622,24 +1755,40 @@
 
         _writeLocal(list) {
           try {
-            localStorage.setItem(LB_STORAGE_KEY, JSON.stringify(list.slice(0, 15)));
+            localStorage.setItem(LB_STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
           } catch {}
         }
 
+        _upsertLocalBest(entry) {
+          const norm = this._normalizeRow(entry);
+          const list = this._sortEntries(this._readLocal());
+          const idx = list.findIndex((e) => e.name === norm.name);
+          if (idx === -1) {
+            list.push({ name: norm.name, stage: norm.stage, kills: norm.kills, score: norm.score });
+          } else if (this._beatsExistingRecord(norm, list[idx])) {
+            list[idx] = { name: norm.name, stage: norm.stage, kills: norm.kills, score: norm.score };
+          }
+          const sorted = this._sortEntries(list);
+          this._writeLocal(sorted);
+          return sorted;
+        }
+
         _sortEntries(list) {
-          return [...list]
-            .filter((e) => e && typeof e.stage === 'number')
-            .map((e) => ({
-              name: String(e.name || 'Runner').trim().slice(0, 16) || 'Runner',
-              stage: Math.max(1, Math.round(Number(e.stage) || 1)),
-              kills: Math.max(0, Math.round(Number(e.kills) || 0))
-            }))
-            .sort((a, b) => (b.stage - a.stage) || (b.kills - a.kills));
+          const bestByName = new Map();
+          for (const e of list) {
+            if (!e || (e.stage == null && e.score == null)) continue;
+            const norm = this._normalizeRow(e);
+            const prev = bestByName.get(norm.name);
+            if (!prev || this._isBetterRun(norm, prev)) {
+              bestByName.set(norm.name, { name: norm.name, stage: norm.stage, kills: norm.kills, score: norm.score });
+            }
+          }
+          return [...bestByName.values()].sort((a, b) => (b.score - a.score) || (b.stage - a.stage) || (b.kills - a.kills));
         }
 
         getSavedName() {
           try {
-            return localStorage.getItem(LB_NAME_KEY) || 'Runner';
+            return this.normalizeName(localStorage.getItem(LB_NAME_KEY));
           } catch {
             return 'Runner';
           }
@@ -1647,23 +1796,21 @@
 
         saveName(name) {
           try {
-            localStorage.setItem(LB_NAME_KEY, (name || 'Runner').trim().slice(0, 16) || 'Runner');
+            localStorage.setItem(LB_NAME_KEY, this.normalizeName(name));
           } catch {}
         }
 
         async fetchTop(limit = 15) {
+          let fallbackNotice = '';
           if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
             try {
               const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-              const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+              const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
               const res = await fetch(
-                `${SUPABASE_URL}/rest/v1/leaderboard?select=*&order=stage.desc,kills.desc&limit=${limit}`,
+                `${SUPABASE_URL}/rest/v1/leaderboard?select=name,stage,kills,score&order=score.desc,stage.desc&limit=${limit}`,
                 {
                   method: 'GET',
-                  headers: {
-                    apikey: SUPABASE_ANON_KEY,
-                    Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-                  },
+                  headers: this._headers(),
                   ...(ctrl ? { signal: ctrl.signal } : {})
                 }
               );
@@ -1674,52 +1821,205 @@
                 this.entries = remote;
                 this.source = 'Supabase';
                 this._writeLocal(this.entries);
-                return { entries: this.entries, source: this.source };
+                return { entries: this.entries, source: this.source, error: '', noticeTone: 'info' };
               }
-            } catch {}
+              const errBody = await res.text().catch(() => '');
+              const errMsg = this._formatHttpError('Supabase GET failed', res, errBody);
+              console.error(errMsg);
+              fallbackNotice = `${errMsg} (Showing local cache)`;
+            } catch (err) {
+              const errDetail = err && err.message ? err.message : String(err);
+              console.error('Supabase GET leaderboard error:', err);
+              fallbackNotice = `Supabase GET failed: ${errDetail} (Showing local cache)`;
+            }
+          } else {
+            fallbackNotice = 'Supabase config missing or fetch unavailable (Showing local cache)';
           }
+
           this.source = 'Local Cache';
           this.entries = this._sortEntries(this._readLocal()).slice(0, limit);
-          return { entries: this.entries, source: this.source };
+          return { entries: this.entries, source: this.source, error: fallbackNotice, noticeTone: 'error' };
         }
 
-        async submitRun(name, stage, kills) {
-          const cleanName = String(name || 'Runner').trim().slice(0, 16) || 'Runner';
-          this.saveName(cleanName);
-          const entry = {
-            name: cleanName,
-            stage: Math.max(1, Math.round(Number(stage) || 1)),
-            kills: Math.max(0, Math.round(Number(kills) || 0))
-          };
-
-          const local = this._sortEntries([...this._readLocal(), entry]).slice(0, 15);
-          this._writeLocal(local);
-
+        async checkNameExists(name) {
+          const cleanName = this.normalizeName(name);
+          const localMatch = this._sortEntries(this._readLocal()).find((e) => e.name === cleanName) || null;
           if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
             try {
               const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-              const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
-              const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  apikey: SUPABASE_ANON_KEY,
-                  Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-                  Prefer: 'return=minimal'
-                },
-                body: JSON.stringify(entry),
-                ...(ctrl ? { signal: ctrl.signal } : {})
-              });
+              const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+              const res = await fetch(
+                `${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(cleanName)}&select=id,stage,kills,score`,
+                {
+                  method: 'GET',
+                  headers: this._headers(),
+                  ...(ctrl ? { signal: ctrl.signal } : {})
+                }
+              );
               if (timer) clearTimeout(timer);
               if (res.ok) {
-                return await this.fetchTop(15);
+                const rows = await res.json();
+                if (Array.isArray(rows) && rows.length > 0) {
+                  let best = this._normalizeRow({ ...rows[0], name: cleanName });
+                  for (const r of rows) {
+                    const norm = this._normalizeRow({ ...r, name: cleanName });
+                    if (this._isBetterRun(norm, best)) best = norm;
+                  }
+                  return {
+                    exists: true,
+                    source: 'Supabase',
+                    existing: best
+                  };
+                }
+                return { exists: false, source: 'Supabase', existing: null };
               }
-            } catch {}
+              const errBody = await res.text().catch(() => '');
+              console.error(this._formatHttpError('Supabase GET name check failed', res, errBody));
+            } catch (err) {
+              console.error('Supabase GET name check error:', err);
+            }
+          }
+          if (localMatch) {
+            return { exists: true, source: 'Local Cache', existing: localMatch };
+          }
+          return { exists: false, source: 'Local Cache', existing: null };
+        }
+
+        async submitRun(name, stage, kills, score) {
+          const newRun = this._normalizeRow({ name, stage, kills, score });
+          const cleanName = newRun.name;
+          this.saveName(cleanName);
+
+          const prevLocal = this._sortEntries(this._readLocal()).find((e) => e.name === cleanName) || null;
+          const localList = this._upsertLocalBest(newRun);
+          const localTop = localList.slice(0, 15);
+
+          let fallbackError = '';
+          if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
+            try {
+              const ctrl1 = typeof AbortController !== 'undefined' ? new AbortController() : null;
+              const timer1 = ctrl1 ? setTimeout(() => ctrl1.abort(), 5000) : null;
+              const lookupRes = await fetch(
+                `${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(cleanName)}&select=id,stage,kills,score`,
+                {
+                  method: 'GET',
+                  headers: this._headers(),
+                  ...(ctrl1 ? { signal: ctrl1.signal } : {})
+                }
+              );
+              if (timer1) clearTimeout(timer1);
+
+              if (!lookupRes.ok) {
+                const errText = await lookupRes.text().catch(() => '');
+                fallbackError = this._formatHttpError('Supabase GET lookup failed', lookupRes, errText);
+                console.error(fallbackError);
+              } else {
+                const rows = await lookupRes.json();
+                const existingRows = Array.isArray(rows) ? rows : [];
+
+                if (existingRows.length === 0) {
+                  const ctrl2 = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                  const timer2 = ctrl2 ? setTimeout(() => ctrl2.abort(), 5000) : null;
+                  const postRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
+                    method: 'POST',
+                    headers: this._headers({
+                      'Content-Type': 'application/json',
+                      Prefer: 'return=minimal'
+                    }),
+                    body: JSON.stringify({
+                      name: cleanName,
+                      stage: newRun.stage,
+                      kills: newRun.kills,
+                      score: newRun.score
+                    }),
+                    ...(ctrl2 ? { signal: ctrl2.signal } : {})
+                  });
+                  if (timer2) clearTimeout(timer2);
+
+                  if (postRes.ok) {
+                    const top = await this.fetchTop(15);
+                    return {
+                      ...top,
+                      action: 'inserted',
+                      statusText: top.error || `Registered "${cleanName}" · Score ${newRun.score.toLocaleString()} (Stage ${newRun.stage}).`,
+                      noticeTone: top.error ? 'error' : 'info'
+                    };
+                  }
+                  const postErr = await postRes.text().catch(() => '');
+                  fallbackError = this._formatHttpError('Supabase POST failed', postRes, postErr);
+                  console.error(fallbackError);
+                } else {
+                  let best = this._normalizeRow({ ...existingRows[0], name: cleanName });
+                  for (const r of existingRows) {
+                    const norm = this._normalizeRow({ ...r, name: cleanName });
+                    if (this._isBetterRun(norm, best)) best = norm;
+                  }
+
+                  if (this._beatsExistingRecord(newRun, best)) {
+                    const ctrl3 = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                    const timer3 = ctrl3 ? setTimeout(() => ctrl3.abort(), 5000) : null;
+                    const patchRes = await fetch(
+                      `${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(cleanName)}`,
+                      {
+                        method: 'PATCH',
+                        headers: this._headers({
+                          'Content-Type': 'application/json',
+                          Prefer: 'return=minimal'
+                        }),
+                        body: JSON.stringify({
+                          stage: newRun.stage,
+                          kills: newRun.kills,
+                          score: newRun.score
+                        }),
+                        ...(ctrl3 ? { signal: ctrl3.signal } : {})
+                      }
+                    );
+                    if (timer3) clearTimeout(timer3);
+
+                    if (patchRes.ok) {
+                      const top = await this.fetchTop(15);
+                      return {
+                        ...top,
+                        action: 'updated',
+                        statusText: top.error || `New PB for "${cleanName}"! Score ${newRun.score.toLocaleString()} (was ${best.score.toLocaleString()}).`,
+                        noticeTone: top.error ? 'error' : 'info'
+                      };
+                    }
+                    const patchErr = await patchRes.text().catch(() => '');
+                    fallbackError = this._formatHttpError('Supabase PATCH failed', patchRes, patchErr);
+                    console.error(fallbackError);
+                  } else {
+                    this._upsertLocalBest(best);
+                    const top = await this.fetchTop(15);
+                    return {
+                      ...top,
+                      action: 'kept_best',
+                      existing: best,
+                      statusText: top.error || `Kept personal best for "${cleanName}": Score ${best.score.toLocaleString()} (Stage ${best.stage} · ${best.kills} Kills).`,
+                      noticeTone: top.error ? 'error' : 'warn'
+                    };
+                  }
+                }
+              }
+            } catch (err) {
+              const errDetail = err && err.message ? err.message : String(err);
+              console.error('Supabase submitRun error:', err);
+              fallbackError = `Supabase request error: ${errDetail}`;
+            }
+          } else {
+            fallbackError = 'Offline mode: saved personal best locally.';
           }
 
           this.source = 'Local Cache';
-          this.entries = local;
-          return { entries: this.entries, source: this.source };
+          this.entries = localTop;
+          const keptLocal = prevLocal && !this._beatsExistingRecord(newRun, prevLocal);
+          return {
+            entries: this.entries,
+            source: this.source,
+            action: keptLocal ? 'kept_best' : 'local_saved',
+            statusText: `${fallbackError} (Showing local cache)`,
+            noticeTone: 'error'
+          };
         }
       }
 
@@ -5402,6 +5702,7 @@
             startBountyStatus: document.getElementById('startBountyStatus'),
             startBountyGrid: document.getElementById('startBountyGrid'),
             startRunnerName: document.getElementById('startRunnerName'),
+            startNameWarn: document.getElementById('startNameWarn'),
             shopBountyStatus: document.getElementById('shopBountyStatus'),
             shopBountyGrid: document.getElementById('shopBountyGrid'),
             settingsLevelLabel: document.getElementById('settingsLevelLabel'),
@@ -5417,10 +5718,12 @@
             goKills: document.getElementById('goKills'),
             goEscapes: document.getElementById('goEscapes'),
             goLbSource: document.getElementById('goLbSource'),
+            goLbNotice: document.getElementById('goLbNotice'),
             goLbList: document.getElementById('goLbList'),
             runnerNameInput: document.getElementById('runnerNameInput'),
             btnSaveScore: document.getElementById('btnSaveScore'),
             lbModalSource: document.getElementById('lbModalSource'),
+            lbModalNotice: document.getElementById('lbModalNotice'),
             lbModalList: document.getElementById('lbModalList')
           };
 
@@ -5437,6 +5740,20 @@
           if (this.ui.startRunnerName) this.ui.startRunnerName.value = savedCallsign;
           if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = savedCallsign;
 
+          this._nameCheckTimer = null;
+          const scheduleStartNameCheck = (rawName, immediate = false) => {
+            if (this._nameCheckTimer) clearTimeout(this._nameCheckTimer);
+            const runCheck = async () => {
+              const targetName = this.leaderboard.normalizeName(this.ui.startRunnerName?.value ?? rawName);
+              const res = await this.leaderboard.checkNameExists(targetName);
+              const currentName = this.leaderboard.normalizeName(this.ui.startRunnerName?.value);
+              if (targetName !== currentName) return;
+              this._renderStartNameWarning(targetName, res);
+            };
+            if (immediate) runCheck();
+            else this._nameCheckTimer = setTimeout(runCheck, 260);
+          };
+
           const syncCallsignInputs = (val, sourceEl) => {
             this.leaderboard.saveName(val);
             if (sourceEl !== this.ui.startRunnerName && this.ui.startRunnerName) {
@@ -5444,6 +5761,9 @@
             }
             if (sourceEl !== this.ui.runnerNameInput && this.ui.runnerNameInput) {
               this.ui.runnerNameInput.value = val;
+            }
+            if (sourceEl === this.ui.startRunnerName) {
+              scheduleStartNameCheck(val, false);
             }
             if (sourceEl === this.ui.runnerNameInput && this.ui.btnSaveScore) {
               this.ui.btnSaveScore.disabled = false;
@@ -5454,9 +5774,16 @@
           this.ui.startRunnerName?.addEventListener('input', (e) => {
             syncCallsignInputs(e.target.value, this.ui.startRunnerName);
           });
+          this.ui.startRunnerName?.addEventListener('blur', (e) => {
+            const clean = this.leaderboard.normalizeName(e.target.value);
+            e.target.value = clean;
+            syncCallsignInputs(clean, this.ui.startRunnerName);
+            scheduleStartNameCheck(clean, true);
+          });
           this.ui.runnerNameInput?.addEventListener('input', (e) => {
             syncCallsignInputs(e.target.value, this.ui.runnerNameInput);
           });
+          this._scheduleStartNameCheck = scheduleStartNameCheck;
 
           document.getElementById('btnToggleStartLb').addEventListener('click', () => {
             this.sound.unlock();
@@ -5468,7 +5795,7 @@
           });
           document.getElementById('btnRefreshLb')?.addEventListener('click', () => {
             this.sound.unlock();
-            this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun);
+            this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun, this.ui.lbModalNotice);
           });
           document.getElementById('btnCloseLb')?.addEventListener('click', () => {
             this.sound.unlock();
@@ -5477,15 +5804,18 @@
 
           if (this.ui.btnSaveScore) {
             this.ui.btnSaveScore.addEventListener('click', async () => {
-              const name = (this.ui.runnerNameInput?.value || 'Runner').trim().slice(0, 16) || 'Runner';
+              const name = this.leaderboard.normalizeName(this.ui.runnerNameInput?.value);
+              const runScore = this._computeRunScore();
+              if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = name;
+              if (this.ui.startRunnerName) this.ui.startRunnerName.value = name;
               this.ui.btnSaveScore.disabled = true;
               this.ui.btnSaveScore.textContent = 'Saving...';
-              this.lastSubmittedRun = { name, stage: this.stage, kills: this.runKills };
-              const res = await this.leaderboard.submitRun(name, this.stage, this.runKills);
+              this.lastSubmittedRun = { name, stage: this.stage, kills: this.runKills, score: runScore };
+              const res = await this.leaderboard.submitRun(name, this.stage, this.runKills, runScore);
               this.scoreSubmittedForRun = true;
-              this.ui.btnSaveScore.textContent = 'Saved';
-              this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.lastSubmittedRun);
-              this._renderLeaderboardList(this.ui.lbModalList, this.ui.lbModalSource, res.entries, res.source, this.lastSubmittedRun);
+              this.ui.btnSaveScore.textContent = res.action === 'kept_best' ? 'PB Kept' : (res.noticeTone === 'error' ? 'Error' : 'Saved');
+              this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.lastSubmittedRun, this.ui.goLbNotice, res.statusText, res.noticeTone);
+              this._renderLeaderboardList(this.ui.lbModalList, this.ui.lbModalSource, res.entries, res.source, this.lastSubmittedRun, this.ui.lbModalNotice, res.statusText, res.noticeTone);
             });
           }
 
@@ -5582,45 +5912,74 @@
           });
         }
 
+        _computeRunScore() {
+          return Math.max(0, Math.round(this.stage * 1000 + this.runKills * 50 + this.coins));
+        }
+
+        _renderStartNameWarning(cleanName, checkResult) {
+          const el = this.ui.startNameWarn;
+          if (!el) return;
+          if (checkResult && checkResult.exists && checkResult.existing) {
+            el.style.display = 'block';
+            el.textContent = `Tag "${cleanName}" already exists (Score ${checkResult.existing.score.toLocaleString()} · Stage ${checkResult.existing.stage} · ${checkResult.existing.kills} Kills). Runs only overwrite if you beat that record — or pick a unique tag.`;
+          } else {
+            el.style.display = 'none';
+            el.textContent = '';
+          }
+        }
+
         async _openLeaderboard(fromState = this.state) {
           this.previousStateBeforeLeaderboard = fromState;
           this._setState('LEADERBOARD');
+          if (this.ui.lbModalNotice) this.ui.lbModalNotice.style.display = 'none';
           if (this.ui.lbModalList) {
             this.ui.lbModalList.innerHTML = '<div class="lb-empty">Loading Top 15 runs...</div>';
           }
-          await this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun);
+          await this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun, this.ui.lbModalNotice);
         }
 
-        async _refreshLeaderboard(listEl, sourceEl, highlightEntry = null) {
+        async _refreshLeaderboard(listEl, sourceEl, highlightEntry = null, noticeEl = null) {
           const res = await this.leaderboard.fetchTop(15);
-          this._renderLeaderboardList(listEl, sourceEl, res.entries, res.source, highlightEntry);
+          this._renderLeaderboardList(listEl, sourceEl, res.entries, res.source, highlightEntry, noticeEl, res.error, res.noticeTone);
         }
 
-        _renderLeaderboardList(listEl, sourceEl, entries, source, highlightEntry = null) {
+        _renderLeaderboardList(listEl, sourceEl, entries, source, highlightEntry = null, noticeEl = null, noticeText = '', noticeTone = 'info') {
           if (!listEl) return;
           if (sourceEl) sourceEl.textContent = source || 'Local Cache';
+          if (noticeEl) {
+            if (noticeText) {
+              noticeEl.style.display = 'block';
+              noticeEl.className = `lb-notice ${noticeTone || 'info'}`;
+              noticeEl.textContent = noticeText;
+            } else {
+              noticeEl.style.display = 'none';
+              noticeEl.textContent = '';
+            }
+          }
           if (!entries || entries.length === 0) {
-            listEl.innerHTML = '<div class="lb-empty">No runs recorded yet. Set the pace!</div>';
+            listEl.innerHTML = `<div class="lb-empty">${noticeText ? 'No cached runs in localStorage yet.' : 'No runs recorded yet. Set the pace!'}</div>`;
             return;
           }
           let highlighted = false;
-          listEl.innerHTML = entries.map((e, idx) => {
-            const isMatch = !highlighted && highlightEntry &&
-              e.name === highlightEntry.name &&
-              e.stage === highlightEntry.stage &&
-              e.kills === highlightEntry.kills;
+          const rowsHtml = entries.map((e, idx) => {
+            const isMatch = !highlighted && highlightEntry && e.name === highlightEntry.name;
             if (isMatch) highlighted = true;
-            const hl = isMatch ? ' highlight' : '';
-            return `<div class="lb-row${hl}"><span class="lb-row-name">#${idx + 1} ${this._escapeHtml(e.name)}</span><span class="lb-row-stats">Stage ${e.stage} · ${e.kills} Kills</span></div>`;
+            const hl = isMatch ? ' class="highlight"' : '';
+            const scoreDisplay = Number(e.score || 0).toLocaleString();
+            return `<tr${hl}><td class="col-rank">#${idx + 1}</td><td class="col-name">${this._escapeHtml(e.name)}</td><td>${e.stage}</td><td>${e.kills}</td><td class="col-score">${scoreDisplay}</td></tr>`;
           }).join('');
+          listEl.innerHTML = `<table class="lb-table"><thead><tr><th class="col-rank">#</th><th class="col-name">Name</th><th>Stage</th><th>Kills</th><th>Score</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
         }
 
-        _syncStartUI() {
+        _syncStartUI(checkName = true) {
           this.ui.startSeedLabel.textContent = `Infinite Procedural Platformer · Seed #${this.seed}`;
           this._renderBountyGrid(this.ui.startBountyGrid, this.ui.startBountyStatus, this.selectedStartBounty, (id) => {
             this.selectedStartBounty = id;
-            this._syncStartUI();
+            this._syncStartUI(false);
           });
+          if (checkName && this._scheduleStartNameCheck && this.ui.startRunnerName) {
+            this._scheduleStartNameCheck(this.ui.startRunnerName.value, true);
+          }
         }
 
         _syncSettingsUI() {
@@ -5660,28 +6019,31 @@
             this.ui.gameOverLevelLabel.textContent = this.deathReason
               ? `${this.deathReason} · Stage ${this.stage}`
               : `Fell on Stage ${this.stage} (${this.level.name})`;
-            this.ui.goScore.textContent = this.score;
+            const runScore = this._computeRunScore();
+            this.ui.goScore.textContent = runScore.toLocaleString();
             this.ui.goStage.textContent = this.stage;
             this.ui.goKills.textContent = this.runKills;
             this.ui.goEscapes.textContent = this.runEscapes;
             if (!this.scoreSubmittedForRun) {
               this.scoreSubmittedForRun = true;
-              const callsign = (this.ui.runnerNameInput?.value || this.ui.startRunnerName?.value || this.leaderboard.getSavedName() || 'Runner').trim().slice(0, 16) || 'Runner';
+              const callsign = this.leaderboard.normalizeName(this.ui.runnerNameInput?.value || this.ui.startRunnerName?.value || this.leaderboard.getSavedName());
               if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = callsign;
-              this.lastSubmittedRun = { name: callsign, stage: this.stage, kills: this.runKills };
+              if (this.ui.startRunnerName) this.ui.startRunnerName.value = callsign;
+              this.lastSubmittedRun = { name: callsign, stage: this.stage, kills: this.runKills, score: runScore };
               if (this.ui.btnSaveScore) {
                 this.ui.btnSaveScore.disabled = true;
                 this.ui.btnSaveScore.textContent = 'Saving...';
               }
-              this.leaderboard.submitRun(callsign, this.stage, this.runKills).then((res) => {
+              if (this.ui.goLbNotice) this.ui.goLbNotice.style.display = 'none';
+              this.leaderboard.submitRun(callsign, this.stage, this.runKills, runScore).then((res) => {
                 if (this.ui.btnSaveScore) {
                   this.ui.btnSaveScore.disabled = true;
-                  this.ui.btnSaveScore.textContent = 'Saved';
+                  this.ui.btnSaveScore.textContent = res.action === 'kept_best' ? 'PB Kept' : (res.noticeTone === 'error' ? 'Error' : 'Saved');
                 }
-                this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.lastSubmittedRun);
+                this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.lastSubmittedRun, this.ui.goLbNotice, res.statusText, res.noticeTone);
               });
             } else {
-              this._refreshLeaderboard(this.ui.goLbList, this.ui.goLbSource, this.lastSubmittedRun);
+              this._refreshLeaderboard(this.ui.goLbList, this.ui.goLbSource, this.lastSubmittedRun, this.ui.goLbNotice);
             }
           } else if (nextState === 'START') {
             this._syncStartUI();
