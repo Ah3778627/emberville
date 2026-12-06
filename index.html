@@ -1686,17 +1686,83 @@
       };
 
       const LB_STORAGE_KEY = 'embervale_leaderboard_v1';
-      const LB_NAME_KEY = 'embervale_runner_name_v1';
+      const LB_NAME_KEY = 'embervile_player_name';
+      const LB_OWNED_NAMES_KEY = 'embervile_owned_names_v1';
+      const NAME_ADJECTIVES = ['Ember', 'Nova', 'Turbo', 'Drift', 'Volt', 'Cinder', 'Apex', 'Blaze'];
+      const NAME_NOUNS = ['Runner', 'Strider', 'Hopper', 'Vanguard', 'Scout', 'Spark'];
 
       class LeaderboardService {
         constructor() {
           this.source = (SUPABASE_URL && SUPABASE_ANON_KEY) ? 'Supabase' : 'Local Cache';
           this.entries = this._readLocal();
+          this.ensureSavedName();
+        }
+
+        generateDefaultName() {
+          const validPairs = [];
+          for (const adj of NAME_ADJECTIVES) {
+            for (const noun of NAME_NOUNS) {
+              if (adj.length + noun.length <= 12) validPairs.push(adj + noun);
+            }
+          }
+          const base = validPairs[Math.floor(Math.random() * validPairs.length)] || 'EmberRunner';
+          const useFourDigits = base.length <= 11 && Math.random() < 0.5;
+          const num = useFourDigits
+            ? Math.floor(1000 + Math.random() * 9000)
+            : Math.floor(100 + Math.random() * 900);
+          return `${base}_${num}`.slice(0, 16);
+        }
+
+        ensureSavedName() {
+          try {
+            const raw = localStorage.getItem(LB_NAME_KEY);
+            const clean = String(raw || '').trim().slice(0, 16);
+            if (clean) return clean;
+            const generated = this.generateDefaultName();
+            localStorage.setItem(LB_NAME_KEY, generated);
+            return generated;
+          } catch {
+            return this.generateDefaultName();
+          }
         }
 
         normalizeName(name) {
           const trimmed = String(name || '').trim().slice(0, 16);
-          return trimmed || 'Runner';
+          return trimmed || this.getSavedName();
+        }
+
+        _readOwnedNames() {
+          try {
+            const raw = localStorage.getItem(LB_OWNED_NAMES_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch {
+            return [];
+          }
+        }
+
+        isOwnedName(name) {
+          const clean = String(name || '').trim().slice(0, 16);
+          if (!clean) return false;
+          return this._readOwnedNames().includes(clean);
+        }
+
+        _markOwnedName(name) {
+          const clean = String(name || '').trim().slice(0, 16);
+          if (!clean) return;
+          try {
+            const list = this._readOwnedNames().filter((n) => n !== clean);
+            list.unshift(clean);
+            localStorage.setItem(LB_OWNED_NAMES_KEY, JSON.stringify(list.slice(0, 30)));
+          } catch {}
+        }
+
+        _withRandomSuffix(baseName) {
+          const base = String(baseName || 'Ember').trim().slice(0, 16) || 'Ember';
+          const num = Math.floor(100 + Math.random() * 900);
+          const suffix = `_${num}`;
+          const head = base.replace(/_\d{3,4}$/, '').slice(0, Math.max(1, 16 - suffix.length));
+          return `${head}${suffix}`.slice(0, 16);
         }
 
         _headers(extra = {}) {
@@ -1716,9 +1782,10 @@
           const kills = Math.max(0, Math.round(Number(row?.kills) || 0));
           const rawScore = Number(row?.score);
           const score = Number.isFinite(rawScore) ? Math.max(0, Math.round(rawScore)) : this._calcFallbackScore(stage, kills);
+          const cleanRowName = String(row?.name || '').trim().slice(0, 16) || 'Runner';
           return {
             id: row?.id,
-            name: this.normalizeName(row?.name),
+            name: cleanRowName,
             stage,
             kills,
             score
@@ -1787,16 +1854,14 @@
         }
 
         getSavedName() {
-          try {
-            return this.normalizeName(localStorage.getItem(LB_NAME_KEY));
-          } catch {
-            return 'Runner';
-          }
+          return this.ensureSavedName();
         }
 
         saveName(name) {
           try {
-            localStorage.setItem(LB_NAME_KEY, this.normalizeName(name));
+            const clean = String(name || '').trim().slice(0, 16);
+            if (!clean) return;
+            localStorage.setItem(LB_NAME_KEY, clean);
           } catch {}
         }
 
@@ -1886,8 +1951,8 @@
         }
 
         async submitRun(name, stage, kills, score) {
-          const newRun = this._normalizeRow({ name, stage, kills, score });
-          const cleanName = newRun.name;
+          const cleanName = this.normalizeName(name);
+          const newRun = this._normalizeRow({ name: cleanName, stage, kills, score });
           this.saveName(cleanName);
 
           const prevLocal = this._sortEntries(this._readLocal()).find((e) => e.name === cleanName) || null;
@@ -1937,9 +2002,11 @@
                   if (timer2) clearTimeout(timer2);
 
                   if (postRes.ok) {
+                    this._markOwnedName(cleanName);
                     const top = await this.fetchTop(15);
                     return {
                       ...top,
+                      submittedName: cleanName,
                       action: 'inserted',
                       statusText: top.error || `Registered "${cleanName}" · Score ${newRun.score.toLocaleString()} (Stage ${newRun.stage}).`,
                       noticeTone: top.error ? 'error' : 'info'
@@ -1947,6 +2014,55 @@
                   }
                   const postErr = await postRes.text().catch(() => '');
                   fallbackError = this._formatHttpError('Supabase POST failed', postRes, postErr);
+                  console.error(fallbackError);
+                } else if (!this.isOwnedName(cleanName)) {
+                  // Collision guard: existing row belongs to another player — append a fresh random suffix and POST
+                  let uniqueName = this._withRandomSuffix(cleanName);
+                  for (let attempt = 0; attempt < 4; attempt++) {
+                    const checkRes = await fetch(
+                      `${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(uniqueName)}&select=id`,
+                      { method: 'GET', headers: this._headers() }
+                    );
+                    if (checkRes.ok) {
+                      const matches = await checkRes.json();
+                      if (!Array.isArray(matches) || matches.length === 0) break;
+                    }
+                    uniqueName = this._withRandomSuffix(cleanName);
+                  }
+
+                  const ctrl2b = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                  const timer2b = ctrl2b ? setTimeout(() => ctrl2b.abort(), 5000) : null;
+                  const postUniqueRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
+                    method: 'POST',
+                    headers: this._headers({
+                      'Content-Type': 'application/json',
+                      Prefer: 'return=minimal'
+                    }),
+                    body: JSON.stringify({
+                      name: uniqueName,
+                      stage: newRun.stage,
+                      kills: newRun.kills,
+                      score: newRun.score
+                    }),
+                    ...(ctrl2b ? { signal: ctrl2b.signal } : {})
+                  });
+                  if (timer2b) clearTimeout(timer2b);
+
+                  if (postUniqueRes.ok) {
+                    this._markOwnedName(uniqueName);
+                    this.saveName(uniqueName);
+                    this._upsertLocalBest({ ...newRun, name: uniqueName });
+                    const top = await this.fetchTop(15);
+                    return {
+                      ...top,
+                      submittedName: uniqueName,
+                      action: 'inserted_suffixed',
+                      statusText: top.error || `Tag "${cleanName}" was taken — saved your run as "${uniqueName}" (Score ${newRun.score.toLocaleString()}).`,
+                      noticeTone: top.error ? 'error' : 'info'
+                    };
+                  }
+                  const postErr = await postUniqueRes.text().catch(() => '');
+                  fallbackError = this._formatHttpError('Supabase POST failed', postUniqueRes, postErr);
                   console.error(fallbackError);
                 } else {
                   let best = this._normalizeRow({ ...existingRows[0], name: cleanName });
@@ -1977,9 +2093,11 @@
                     if (timer3) clearTimeout(timer3);
 
                     if (patchRes.ok) {
+                      this._markOwnedName(cleanName);
                       const top = await this.fetchTop(15);
                       return {
                         ...top,
+                        submittedName: cleanName,
                         action: 'updated',
                         statusText: top.error || `New PB for "${cleanName}"! Score ${newRun.score.toLocaleString()} (was ${best.score.toLocaleString()}).`,
                         noticeTone: top.error ? 'error' : 'info'
@@ -1993,6 +2111,7 @@
                     const top = await this.fetchTop(15);
                     return {
                       ...top,
+                      submittedName: cleanName,
                       action: 'kept_best',
                       existing: best,
                       statusText: top.error || `Kept personal best for "${cleanName}": Score ${best.score.toLocaleString()} (Stage ${best.stage} · ${best.kills} Kills).`,
@@ -2016,6 +2135,7 @@
           return {
             entries: this.entries,
             source: this.source,
+            submittedName: cleanName,
             action: keptLocal ? 'kept_best' : 'local_saved',
             statusText: `${fallbackError} (Showing local cache)`,
             noticeTone: 'error'
@@ -5812,6 +5932,11 @@
               this.ui.btnSaveScore.textContent = 'Saving...';
               this.lastSubmittedRun = { name, stage: this.stage, kills: this.runKills, score: runScore };
               const res = await this.leaderboard.submitRun(name, this.stage, this.runKills, runScore);
+              if (res.submittedName) {
+                this.lastSubmittedRun.name = res.submittedName;
+                if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = res.submittedName;
+                if (this.ui.startRunnerName) this.ui.startRunnerName.value = res.submittedName;
+              }
               this.scoreSubmittedForRun = true;
               this.ui.btnSaveScore.textContent = res.action === 'kept_best' ? 'PB Kept' : (res.noticeTone === 'error' ? 'Error' : 'Saved');
               this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.lastSubmittedRun, this.ui.goLbNotice, res.statusText, res.noticeTone);
@@ -5921,7 +6046,11 @@
           if (!el) return;
           if (checkResult && checkResult.exists && checkResult.existing) {
             el.style.display = 'block';
-            el.textContent = `Tag "${cleanName}" already exists (Score ${checkResult.existing.score.toLocaleString()} · Stage ${checkResult.existing.stage} · ${checkResult.existing.kills} Kills). Runs only overwrite if you beat that record — or pick a unique tag.`;
+            if (this.leaderboard.isOwnedName(cleanName)) {
+              el.textContent = `Your saved tag "${cleanName}" has a PB of Score ${checkResult.existing.score.toLocaleString()} (Stage ${checkResult.existing.stage} · ${checkResult.existing.kills} Kills). New runs only overwrite it if you beat that record.`;
+            } else {
+              el.textContent = `Tag "${cleanName}" is already taken (Score ${checkResult.existing.score.toLocaleString()} · Stage ${checkResult.existing.stage}). Submitting will auto-add a unique suffix unless you pick another name.`;
+            }
           } else {
             el.style.display = 'none';
             el.textContent = '';
@@ -6036,6 +6165,11 @@
               }
               if (this.ui.goLbNotice) this.ui.goLbNotice.style.display = 'none';
               this.leaderboard.submitRun(callsign, this.stage, this.runKills, runScore).then((res) => {
+                if (res.submittedName) {
+                  this.lastSubmittedRun.name = res.submittedName;
+                  if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = res.submittedName;
+                  if (this.ui.startRunnerName) this.ui.startRunnerName.value = res.submittedName;
+                }
                 if (this.ui.btnSaveScore) {
                   this.ui.btnSaveScore.disabled = true;
                   this.ui.btnSaveScore.textContent = res.action === 'kept_best' ? 'PB Kept' : (res.noticeTone === 'error' ? 'Error' : 'Saved');
