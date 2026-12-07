@@ -1240,6 +1240,196 @@
       border: 1px solid rgba(239, 68, 68, 0.36);
     }
 
+    /* Cloud Features: Daily Run, Community Bounty, Leaderboard Tabs, Sync Code */
+    .btn-daily {
+      appearance: none;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: clamp(13px, 2vw, 15px);
+      font-weight: 700;
+      min-height: 42px;
+      cursor: pointer;
+      touch-action: manipulation;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.85), rgba(30, 64, 175, 0.85));
+      color: #e0f2fe;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-daily:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-daily:active {
+      transform: scale(0.98);
+    }
+
+    .community-bounty {
+      margin: 0 0 11px;
+      padding: 9px 11px;
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(251, 146, 60, 0.28);
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .bounty-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fed7aa;
+      margin-bottom: 5px;
+    }
+
+    .bounty-counts {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bounty-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .bounty-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316, #fbbf24, #fef08a);
+      transition: width 0.35s ease;
+    }
+
+    .bounty-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .btn-skin-toggle {
+      appearance: none;
+      border: 1px solid rgba(251, 146, 60, 0.4);
+      background: rgba(15, 23, 42, 0.72);
+      color: #fed7aa;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .btn-skin-toggle.active {
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      color: #0b1120;
+      border-color: #fde68a;
+    }
+
+    .btn-skin-toggle:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .lb-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 8px 0 4px;
+    }
+
+    .lb-tab {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .lb-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #e0f2fe;
+    }
+
+    .settings-cloud-box {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .sync-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 6px 0 8px;
+    }
+
+    .sync-code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #7dd3fc;
+      background: rgba(9, 13, 22, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 6px;
+      padding: 5px 10px;
+    }
+
+    .sync-load-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      padding: 6px 9px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .sync-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .sync-status {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      min-height: 14px;
+    }
+
     @media (max-width: 560px) {
       .relic-grid {
         grid-template-columns: 1fr;
@@ -1464,6 +1654,18 @@
           <div class="control-row"><span>Settings / Reset</span><span class="keycap">⚙ · P/Esc · R</span></div>
         </div>
 
+        <div class="community-bounty" id="communityBountyBar">
+          <div class="bounty-top">
+            <span>Global Community Bounty</span>
+            <span class="bounty-counts" id="bountyTotals">Mercs: -- · Flies: --</span>
+          </div>
+          <div class="bounty-track"><div class="bounty-fill" id="bountyFill"></div></div>
+          <div class="bounty-foot">
+            <span id="bountyGoalText">0 / 500 Mercs for Solar Flare Skin</span>
+            <button type="button" class="btn-skin-toggle" id="btnSolarSkin" disabled>Locked</button>
+          </div>
+        </div>
+
         <div class="relic-section">
           <div class="relic-head">
             <span>Cursed Bounty (Optional Stage 1 Pact)</span>
@@ -1479,6 +1681,7 @@
 
         <div class="modal-actions">
           <button type="button" class="btn-ghost" id="btnToggleStartLb">Leaderboard</button>
+          <button type="button" class="btn-daily" id="btnStartDaily" title="Same UTC daily seed for all players">Daily Run</button>
           <button type="button" class="btn-primary" id="btnStart">Start Run</button>
         </div>
       </div>
@@ -1542,6 +1745,20 @@
           </div>
         </div>
 
+        <div class="settings-cloud-box">
+          <div class="settings-row-title">Cloud Save Sync Code</div>
+          <div class="settings-row-sub">Auto-syncs coins, upgrades, Solar skin &amp; PBs across devices</div>
+          <div class="sync-code-row">
+            <span class="sync-code-pill" id="settingsSyncCode">------</span>
+            <button type="button" class="btn-ghost" id="btnCopySyncCode">Copy Code</button>
+          </div>
+          <div class="sync-load-row">
+            <input type="text" class="sync-input" id="loadSyncCodeInput" maxlength="6" placeholder="6-CHAR CODE" aria-label="Enter 6-character Sync Code" />
+            <button type="button" class="btn-ghost" id="btnLoadSyncCode">Load</button>
+          </div>
+          <div class="sync-status" id="syncCodeStatus">Ready for cross-device sync</div>
+        </div>
+
         <div class="settings-utility-grid">
           <button type="button" class="btn-ghost" id="btnSettingSeed">New Seed</button>
           <button type="button" class="btn-ghost btn-danger-ghost" id="btnSettingReset">Reset Run</button>
@@ -1598,14 +1815,18 @@
       </div>
     </div>
 
-    <!-- Global Leaderboard Modal (Top 15 Runs) -->
+    <!-- Global Leaderboard Modal (All-Time & Daily Top 15 Runs) -->
     <div class="overlay" id="overlayLeaderboard" role="dialog" aria-modal="true" aria-label="Global Leaderboard">
       <div class="modal">
-        <div class="modal-kicker">Top 15 Runs · Ranked by Score &amp; Stage</div>
+        <div class="modal-kicker" id="lbModalKicker">Top 15 Runs · Ranked by Score &amp; Stage</div>
         <h2 class="modal-title">Leaderboard</h2>
+        <div class="lb-tabs" role="tablist" aria-label="Leaderboard Mode">
+          <button type="button" class="lb-tab active" id="btnLbTabGlobal" role="tab" aria-selected="true">All-Time</button>
+          <button type="button" class="lb-tab" id="btnLbTabDaily" role="tab" aria-selected="false">Daily</button>
+        </div>
         <div class="lb-box" style="margin-top:8px;">
           <div class="lb-head">
-            <span class="lb-title">Hall of Runners</span>
+            <span class="lb-title" id="lbModalTitle">Hall of Runners</span>
             <span class="lb-source" id="lbModalSource">Supabase</span>
           </div>
           <div class="lb-notice warn" id="lbModalNotice" style="display:none;"></div>
@@ -1686,8 +1907,16 @@
       };
 
       const LB_STORAGE_KEY = 'embervale_leaderboard_v1';
+      const LB_DAILY_STORAGE_KEY = 'embervile_daily_lb_v1';
       const LB_NAME_KEY = 'embervile_player_name';
       const LB_OWNED_NAMES_KEY = 'embervile_owned_names_v1';
+      const DEATH_MARKERS_CACHE_KEY = 'embervile_death_markers_v1';
+      const GHOST_RUNS_CACHE_KEY = 'embervile_ghost_runs_v1';
+      const GLOBAL_STATS_CACHE_KEY = 'embervile_global_stats_v1';
+      const SYNC_CODE_STORAGE_KEY = 'embervile_sync_code_v1';
+      const SOLAR_UNLOCK_STORAGE_KEY = 'embervile_solar_skin_v1';
+      const SOLAR_FLARE_GOAL = 500;
+      const SYNC_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       const NAME_ADJECTIVES = ['Ember', 'Nova', 'Turbo', 'Drift', 'Volt', 'Cinder', 'Apex', 'Blaze'];
       const NAME_NOUNS = ['Runner', 'Strider', 'Hopper', 'Vanguard', 'Scout', 'Spark'];
 
@@ -1696,6 +1925,58 @@
           this.source = (SUPABASE_URL && SUPABASE_ANON_KEY) ? 'Supabase' : 'Local Cache';
           this.entries = this._readLocal();
           this.ensureSavedName();
+          this.ensureSyncCode();
+        }
+
+        getDailyDateKey(dateObj = new Date()) {
+          return dateObj.toISOString().slice(0, 10);
+        }
+
+        computeDailySeed(dateKey = this.getDailyDateKey()) {
+          let h = 2166136261 >>> 0;
+          const str = `embervale-daily-${dateKey}`;
+          for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619) >>> 0;
+          }
+          return 100000 + (h % 899999);
+        }
+
+        generateSyncCode() {
+          let out = '';
+          for (let i = 0; i < 6; i++) {
+            out += SYNC_CODE_ALPHABET[Math.floor(Math.random() * SYNC_CODE_ALPHABET.length)];
+          }
+          return out;
+        }
+
+        normalizeSyncCode(code) {
+          return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+        }
+
+        ensureSyncCode() {
+          try {
+            const raw = this.normalizeSyncCode(localStorage.getItem(SYNC_CODE_STORAGE_KEY));
+            if (raw.length === 6) return raw;
+            const code = this.generateSyncCode();
+            localStorage.setItem(SYNC_CODE_STORAGE_KEY, code);
+            return code;
+          } catch {
+            return this.generateSyncCode();
+          }
+        }
+
+        getSyncCode() {
+          return this.ensureSyncCode();
+        }
+
+        setSyncCode(code) {
+          const clean = this.normalizeSyncCode(code);
+          if (clean.length !== 6) return null;
+          try {
+            localStorage.setItem(SYNC_CODE_STORAGE_KEY, clean);
+          } catch {}
+          return clean;
         }
 
         generateDefaultName() {
@@ -1771,6 +2052,19 @@
             Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
             ...extra
           };
+        }
+
+        async _timedFetch(url, options = {}, timeoutMs = 5000) {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+          try {
+            return await fetch(url, {
+              ...options,
+              ...(ctrl ? { signal: ctrl.signal } : {})
+            });
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
         }
 
         _calcFallbackScore(stage, kills) {
@@ -1869,17 +2163,13 @@
           let fallbackNotice = '';
           if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
             try {
-              const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-              const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
-              const res = await fetch(
+              const res = await this._timedFetch(
                 `${SUPABASE_URL}/rest/v1/leaderboard?select=name,stage,kills,score&order=score.desc,stage.desc&limit=${limit}`,
                 {
                   method: 'GET',
-                  headers: this._headers(),
-                  ...(ctrl ? { signal: ctrl.signal } : {})
+                  headers: this._headers()
                 }
               );
-              if (timer) clearTimeout(timer);
               if (res.ok) {
                 const data = await res.json();
                 const remote = this._sortEntries(Array.isArray(data) ? data : []).slice(0, limit);
@@ -1911,17 +2201,14 @@
           const localMatch = this._sortEntries(this._readLocal()).find((e) => e.name === cleanName) || null;
           if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
             try {
-              const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-              const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
-              const res = await fetch(
+              const res = await this._timedFetch(
                 `${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(cleanName)}&select=id,stage,kills,score`,
                 {
                   method: 'GET',
-                  headers: this._headers(),
-                  ...(ctrl ? { signal: ctrl.signal } : {})
-                }
+                  headers: this._headers()
+                },
+                4000
               );
-              if (timer) clearTimeout(timer);
               if (res.ok) {
                 const rows = await res.json();
                 if (Array.isArray(rows) && rows.length > 0) {
@@ -1962,17 +2249,13 @@
           let fallbackError = '';
           if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
             try {
-              const ctrl1 = typeof AbortController !== 'undefined' ? new AbortController() : null;
-              const timer1 = ctrl1 ? setTimeout(() => ctrl1.abort(), 5000) : null;
-              const lookupRes = await fetch(
+              const lookupRes = await this._timedFetch(
                 `${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(cleanName)}&select=id,stage,kills,score`,
                 {
                   method: 'GET',
-                  headers: this._headers(),
-                  ...(ctrl1 ? { signal: ctrl1.signal } : {})
+                  headers: this._headers()
                 }
               );
-              if (timer1) clearTimeout(timer1);
 
               if (!lookupRes.ok) {
                 const errText = await lookupRes.text().catch(() => '');
@@ -1983,9 +2266,7 @@
                 const existingRows = Array.isArray(rows) ? rows : [];
 
                 if (existingRows.length === 0) {
-                  const ctrl2 = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                  const timer2 = ctrl2 ? setTimeout(() => ctrl2.abort(), 5000) : null;
-                  const postRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
+                  const postRes = await this._timedFetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
                     method: 'POST',
                     headers: this._headers({
                       'Content-Type': 'application/json',
@@ -1996,10 +2277,8 @@
                       stage: newRun.stage,
                       kills: newRun.kills,
                       score: newRun.score
-                    }),
-                    ...(ctrl2 ? { signal: ctrl2.signal } : {})
+                    })
                   });
-                  if (timer2) clearTimeout(timer2);
 
                   if (postRes.ok) {
                     this._markOwnedName(cleanName);
@@ -2016,12 +2295,12 @@
                   fallbackError = this._formatHttpError('Supabase POST failed', postRes, postErr);
                   console.error(fallbackError);
                 } else if (!this.isOwnedName(cleanName)) {
-                  // Collision guard: existing row belongs to another player — append a fresh random suffix and POST
                   let uniqueName = this._withRandomSuffix(cleanName);
                   for (let attempt = 0; attempt < 4; attempt++) {
-                    const checkRes = await fetch(
+                    const checkRes = await this._timedFetch(
                       `${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(uniqueName)}&select=id`,
-                      { method: 'GET', headers: this._headers() }
+                      { method: 'GET', headers: this._headers() },
+                      4000
                     );
                     if (checkRes.ok) {
                       const matches = await checkRes.json();
@@ -2030,9 +2309,7 @@
                     uniqueName = this._withRandomSuffix(cleanName);
                   }
 
-                  const ctrl2b = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                  const timer2b = ctrl2b ? setTimeout(() => ctrl2b.abort(), 5000) : null;
-                  const postUniqueRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
+                  const postUniqueRes = await this._timedFetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
                     method: 'POST',
                     headers: this._headers({
                       'Content-Type': 'application/json',
@@ -2043,10 +2320,8 @@
                       stage: newRun.stage,
                       kills: newRun.kills,
                       score: newRun.score
-                    }),
-                    ...(ctrl2b ? { signal: ctrl2b.signal } : {})
+                    })
                   });
-                  if (timer2b) clearTimeout(timer2b);
 
                   if (postUniqueRes.ok) {
                     this._markOwnedName(uniqueName);
@@ -2072,9 +2347,7 @@
                   }
 
                   if (this._beatsExistingRecord(newRun, best)) {
-                    const ctrl3 = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                    const timer3 = ctrl3 ? setTimeout(() => ctrl3.abort(), 5000) : null;
-                    const patchRes = await fetch(
+                    const patchRes = await this._timedFetch(
                       `${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(cleanName)}`,
                       {
                         method: 'PATCH',
@@ -2086,11 +2359,9 @@
                           stage: newRun.stage,
                           kills: newRun.kills,
                           score: newRun.score
-                        }),
-                        ...(ctrl3 ? { signal: ctrl3.signal } : {})
+                        })
                       }
                     );
-                    if (timer3) clearTimeout(timer3);
 
                     if (patchRes.ok) {
                       this._markOwnedName(cleanName);
@@ -2140,6 +2411,464 @@
             statusText: `${fallbackError} (Showing local cache)`,
             noticeTone: 'error'
           };
+        }
+
+        // ---------------------------------------------------------------------
+        // 1. Daily Seed Leaderboard (daily_leaderboard)
+        // ---------------------------------------------------------------------
+        _readDailyLocal(dateKey) {
+          try {
+            const raw = localStorage.getItem(LB_DAILY_STORAGE_KEY);
+            const map = raw ? JSON.parse(raw) : {};
+            const list = map && Array.isArray(map[dateKey]) ? map[dateKey] : [];
+            return this._sortEntries(list);
+          } catch {
+            return [];
+          }
+        }
+
+        _writeDailyLocal(dateKey, list) {
+          try {
+            const raw = localStorage.getItem(LB_DAILY_STORAGE_KEY);
+            const map = (raw ? JSON.parse(raw) : {}) || {};
+            map[dateKey] = this._sortEntries(list).slice(0, 50);
+            const keys = Object.keys(map).sort().slice(-7);
+            const trimmed = {};
+            for (const k of keys) trimmed[k] = map[k];
+            localStorage.setItem(LB_DAILY_STORAGE_KEY, JSON.stringify(trimmed));
+          } catch {}
+        }
+
+        _upsertDailyLocalBest(dateKey, entry) {
+          const norm = this._normalizeRow(entry);
+          const list = this._readDailyLocal(dateKey);
+          const idx = list.findIndex((e) => e.name === norm.name);
+          if (idx === -1) list.push(norm);
+          else if (this._beatsExistingRecord(norm, list[idx])) list[idx] = norm;
+          const sorted = this._sortEntries(list);
+          this._writeDailyLocal(dateKey, sorted);
+          return sorted;
+        }
+
+        async fetchDailyTop(dateKey = this.getDailyDateKey(), limit = 15) {
+          let fallbackNotice = '';
+          if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
+            try {
+              const res = await this._timedFetch(
+                `${SUPABASE_URL}/rest/v1/daily_leaderboard?date_key=eq.${encodeURIComponent(dateKey)}&select=name,stage,kills,score,date_key&order=score.desc,stage.desc&limit=${limit}`,
+                { method: 'GET', headers: this._headers() }
+              );
+              if (res.ok) {
+                const data = await res.json();
+                const remote = this._sortEntries(Array.isArray(data) ? data : []).slice(0, limit);
+                this._writeDailyLocal(dateKey, remote);
+                return { entries: remote, source: 'Supabase Daily', error: '', noticeTone: 'info', dateKey };
+              }
+              const errBody = await res.text().catch(() => '');
+              fallbackNotice = `${this._formatHttpError('Supabase Daily GET failed', res, errBody)} (Showing local cache)`;
+            } catch (err) {
+              fallbackNotice = `Supabase Daily GET failed: ${err?.message || err} (Showing local cache)`;
+            }
+          } else {
+            fallbackNotice = 'Offline mode (Showing local daily cache)';
+          }
+          return {
+            entries: this._readDailyLocal(dateKey).slice(0, limit),
+            source: 'Local Cache',
+            error: fallbackNotice,
+            noticeTone: 'error',
+            dateKey
+          };
+        }
+
+        async submitDailyRun(dateKey, name, stage, kills, score) {
+          const cleanName = this.normalizeName(name);
+          const newRun = this._normalizeRow({ name: cleanName, stage, kills, score });
+          const localList = this._upsertDailyLocalBest(dateKey, newRun);
+          let fallbackError = '';
+
+          if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
+            try {
+              const lookupRes = await this._timedFetch(
+                `${SUPABASE_URL}/rest/v1/daily_leaderboard?date_key=eq.${encodeURIComponent(dateKey)}&name=eq.${encodeURIComponent(cleanName)}&select=id,stage,kills,score`,
+                { method: 'GET', headers: this._headers() }
+              );
+              if (!lookupRes.ok) {
+                const errText = await lookupRes.text().catch(() => '');
+                fallbackError = this._formatHttpError('Daily GET lookup failed', lookupRes, errText);
+              } else {
+                const rows = await lookupRes.json();
+                const existingRows = Array.isArray(rows) ? rows : [];
+                if (existingRows.length === 0) {
+                  const postRes = await this._timedFetch(`${SUPABASE_URL}/rest/v1/daily_leaderboard`, {
+                    method: 'POST',
+                    headers: this._headers({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+                    body: JSON.stringify({
+                      date_key: dateKey,
+                      name: cleanName,
+                      stage: newRun.stage,
+                      kills: newRun.kills,
+                      score: newRun.score
+                    })
+                  });
+                  if (postRes.ok) {
+                    this._markOwnedName(cleanName);
+                    const top = await this.fetchDailyTop(dateKey, 15);
+                    return {
+                      ...top,
+                      submittedName: cleanName,
+                      action: 'inserted',
+                      statusText: top.error || `Daily (${dateKey}): "${cleanName}" logged Score ${newRun.score.toLocaleString()}!`,
+                      noticeTone: top.error ? 'error' : 'info'
+                    };
+                  }
+                  const postErr = await postRes.text().catch(() => '');
+                  fallbackError = this._formatHttpError('Daily POST failed', postRes, postErr);
+                } else {
+                  let best = this._normalizeRow({ ...existingRows[0], name: cleanName });
+                  for (const r of existingRows) {
+                    const norm = this._normalizeRow({ ...r, name: cleanName });
+                    if (this._isBetterRun(norm, best)) best = norm;
+                  }
+                  if (this._beatsExistingRecord(newRun, best)) {
+                    const patchRes = await this._timedFetch(
+                      `${SUPABASE_URL}/rest/v1/daily_leaderboard?date_key=eq.${encodeURIComponent(dateKey)}&name=eq.${encodeURIComponent(cleanName)}`,
+                      {
+                        method: 'PATCH',
+                        headers: this._headers({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+                        body: JSON.stringify({
+                          stage: newRun.stage,
+                          kills: newRun.kills,
+                          score: newRun.score
+                        })
+                      }
+                    );
+                    if (patchRes.ok) {
+                      const top = await this.fetchDailyTop(dateKey, 15);
+                      return {
+                        ...top,
+                        submittedName: cleanName,
+                        action: 'updated',
+                        statusText: top.error || `New Daily PB (${dateKey}) for "${cleanName}": ${newRun.score.toLocaleString()}!`,
+                        noticeTone: top.error ? 'error' : 'info'
+                      };
+                    }
+                    const patchErr = await patchRes.text().catch(() => '');
+                    fallbackError = this._formatHttpError('Daily PATCH failed', patchRes, patchErr);
+                  } else {
+                    this._upsertDailyLocalBest(dateKey, best);
+                    const top = await this.fetchDailyTop(dateKey, 15);
+                    return {
+                      ...top,
+                      submittedName: cleanName,
+                      action: 'kept_best',
+                      existing: best,
+                      statusText: top.error || `Kept Daily PB (${dateKey}) for "${cleanName}": ${best.score.toLocaleString()}.`,
+                      noticeTone: top.error ? 'error' : 'warn'
+                    };
+                  }
+                }
+              }
+            } catch (err) {
+              fallbackError = `Daily request error: ${err?.message || err}`;
+            }
+          } else {
+            fallbackError = 'Offline mode: saved daily run locally.';
+          }
+
+          return {
+            entries: localList.slice(0, 15),
+            source: 'Local Cache',
+            submittedName: cleanName,
+            action: 'local_saved',
+            statusText: `${fallbackError} (Showing local cache)`,
+            noticeTone: 'error',
+            dateKey
+          };
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. Death Beacons ("Graveyard" Markers - death_markers)
+        // ---------------------------------------------------------------------
+        _readDeathCache(stage) {
+          try {
+            const raw = localStorage.getItem(DEATH_MARKERS_CACHE_KEY);
+            const map = raw ? JSON.parse(raw) : {};
+            const list = map && Array.isArray(map[String(stage)]) ? map[String(stage)] : [];
+            return list;
+          } catch {
+            return [];
+          }
+        }
+
+        _writeDeathCache(stage, list) {
+          try {
+            const raw = localStorage.getItem(DEATH_MARKERS_CACHE_KEY);
+            const map = (raw ? JSON.parse(raw) : {}) || {};
+            map[String(stage)] = list.slice(0, 15);
+            localStorage.setItem(DEATH_MARKERS_CACHE_KEY, JSON.stringify(map));
+          } catch {}
+        }
+
+        async fetchDeathMarkers(stage, limit = 15) {
+          if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
+            try {
+              const res = await this._timedFetch(
+                `${SUPABASE_URL}/rest/v1/death_markers?stage=eq.${encodeURIComponent(stage)}&order=created_at.desc&limit=${limit}`,
+                { method: 'GET', headers: this._headers() },
+                4500
+              );
+              if (res.ok) {
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : [];
+                this._writeDeathCache(stage, list);
+                return list;
+              }
+            } catch {}
+          }
+          return this._readDeathCache(stage).slice(0, limit);
+        }
+
+        async postDeathMarker(marker) {
+          const payload = {
+            stage: Math.max(1, Math.round(Number(marker?.stage) || 1)),
+            x_ratio: Math.max(0, Math.min(1, Number(marker?.x_ratio) || 0)),
+            y_ratio: Math.max(0, Math.min(1, Number(marker?.y_ratio) || 0)),
+            name: String(marker?.name || 'Runner').trim().slice(0, 16) || 'Runner',
+            cause: String(marker?.cause || 'Ruins Hazard').trim().slice(0, 40)
+          };
+          const cached = [payload, ...this._readDeathCache(payload.stage)].slice(0, 15);
+          this._writeDeathCache(payload.stage, cached);
+
+          if (!SUPABASE_URL || !SUPABASE_ANON_KEY || typeof fetch !== 'function') return false;
+          try {
+            const res = await this._timedFetch(`${SUPABASE_URL}/rest/v1/death_markers`, {
+              method: 'POST',
+              headers: this._headers({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+              body: JSON.stringify(payload)
+            }, 4500);
+            return res.ok;
+          } catch {
+            return false;
+          }
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. Ghost Run Replays (ghost_runs)
+        // ---------------------------------------------------------------------
+        _readGhostCache(stage) {
+          try {
+            const raw = localStorage.getItem(GHOST_RUNS_CACHE_KEY);
+            const map = raw ? JSON.parse(raw) : {};
+            return (map && map[String(stage)]) || null;
+          } catch {
+            return null;
+          }
+        }
+
+        _writeGhostCache(stage, ghost) {
+          try {
+            const raw = localStorage.getItem(GHOST_RUNS_CACHE_KEY);
+            const map = (raw ? JSON.parse(raw) : {}) || {};
+            map[String(stage)] = ghost;
+            localStorage.setItem(GHOST_RUNS_CACHE_KEY, JSON.stringify(map));
+          } catch {}
+        }
+
+        async fetchFastestGhost(stage) {
+          if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
+            try {
+              const res = await this._timedFetch(
+                `${SUPABASE_URL}/rest/v1/ghost_runs?stage=eq.${encodeURIComponent(stage)}&order=clear_ms.asc&limit=1`,
+                { method: 'GET', headers: this._headers() },
+                4500
+              );
+              if (res.ok) {
+                const rows = await res.json();
+                if (Array.isArray(rows) && rows.length > 0 && Array.isArray(rows[0].input_log)) {
+                  this._writeGhostCache(stage, rows[0]);
+                  return rows[0];
+                }
+                return null;
+              }
+            } catch {}
+          }
+          return this._readGhostCache(stage);
+        }
+
+        async upsertGhostRun(ghost) {
+          const payload = {
+            stage: Math.max(1, Math.round(Number(ghost?.stage) || 1)),
+            name: String(ghost?.name || 'Runner').trim().slice(0, 16) || 'Runner',
+            clear_ms: Math.max(100, Math.round(Number(ghost?.clear_ms) || 1000)),
+            input_log: Array.isArray(ghost?.input_log) ? ghost.input_log.slice(0, 1600) : []
+          };
+          const prev = this._readGhostCache(payload.stage);
+          if (!prev || payload.clear_ms < Number(prev.clear_ms || Infinity)) {
+            this._writeGhostCache(payload.stage, payload);
+          }
+
+          if (!SUPABASE_URL || !SUPABASE_ANON_KEY || typeof fetch !== 'function') return false;
+          try {
+            const res = await this._timedFetch(`${SUPABASE_URL}/rest/v1/ghost_runs`, {
+              method: 'POST',
+              headers: this._headers({
+                'Content-Type': 'application/json',
+                Prefer: 'resolution=merge-duplicates,return=minimal'
+              }),
+              body: JSON.stringify(payload)
+            }, 5000);
+            return res.ok;
+          } catch {
+            return false;
+          }
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. Global Community Bounty (global_stats + rpc/increment_global_stats)
+        // ---------------------------------------------------------------------
+        readCachedGlobalStats() {
+          try {
+            const raw = localStorage.getItem(GLOBAL_STATS_CACHE_KEY);
+            const parsed = raw ? JSON.parse(raw) : null;
+            const solarUnlocked = localStorage.getItem(SOLAR_UNLOCK_STORAGE_KEY) === '1';
+            return {
+              total_mercs: Math.max(0, Math.round(Number(parsed?.total_mercs) || 0)),
+              total_flies: Math.max(0, Math.round(Number(parsed?.total_flies) || 0)),
+              total_runs: Math.max(0, Math.round(Number(parsed?.total_runs) || 0)),
+              solarUnlocked: solarUnlocked || Number(parsed?.total_mercs || 0) >= SOLAR_FLARE_GOAL
+            };
+          } catch {
+            return { total_mercs: 0, total_flies: 0, total_runs: 0, solarUnlocked: false };
+          }
+        }
+
+        _writeCachedGlobalStats(stats) {
+          const clean = {
+            total_mercs: Math.max(0, Math.round(Number(stats?.total_mercs) || 0)),
+            total_flies: Math.max(0, Math.round(Number(stats?.total_flies) || 0)),
+            total_runs: Math.max(0, Math.round(Number(stats?.total_runs) || 0))
+          };
+          const unlocked = clean.total_mercs >= SOLAR_FLARE_GOAL;
+          try {
+            localStorage.setItem(GLOBAL_STATS_CACHE_KEY, JSON.stringify(clean));
+            if (unlocked) localStorage.setItem(SOLAR_UNLOCK_STORAGE_KEY, '1');
+          } catch {}
+          return { ...clean, solarUnlocked: unlocked || this.readCachedGlobalStats().solarUnlocked };
+        }
+
+        async fetchGlobalStats() {
+          if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof fetch === 'function') {
+            try {
+              const res = await this._timedFetch(
+                `${SUPABASE_URL}/rest/v1/global_stats?id=eq.1&select=total_mercs,total_flies,total_runs`,
+                { method: 'GET', headers: this._headers() },
+                4500
+              );
+              if (res.ok) {
+                const rows = await res.json();
+                if (Array.isArray(rows) && rows.length > 0) {
+                  return this._writeCachedGlobalStats(rows[0]);
+                }
+              }
+            } catch {}
+          }
+          return this.readCachedGlobalStats();
+        }
+
+        async incrementGlobalStats({ add_mercs = 0, add_flies = 0, add_runs = 1 }) {
+          const cached = this.readCachedGlobalStats();
+          const optimistic = this._writeCachedGlobalStats({
+            total_mercs: cached.total_mercs + Math.max(0, Math.round(add_mercs)),
+            total_flies: cached.total_flies + Math.max(0, Math.round(add_flies)),
+            total_runs: cached.total_runs + Math.max(0, Math.round(add_runs))
+          });
+
+          if (!SUPABASE_URL || !SUPABASE_ANON_KEY || typeof fetch !== 'function') return optimistic;
+          try {
+            const res = await this._timedFetch(`${SUPABASE_URL}/rest/v1/rpc/increment_global_stats`, {
+              method: 'POST',
+              headers: this._headers({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({
+                add_mercs: Math.max(0, Math.round(add_mercs)),
+                add_flies: Math.max(0, Math.round(add_flies)),
+                add_runs: Math.max(0, Math.round(add_runs))
+              })
+            }, 4500);
+            if (res.ok) {
+              const body = await res.json().catch(() => null);
+              if (body && typeof body === 'object') {
+                const row = Array.isArray(body) ? body[0] : body;
+                if (row && (row.total_mercs != null || row.total_flies != null)) {
+                  return this._writeCachedGlobalStats(row);
+                }
+              }
+              return await this.fetchGlobalStats();
+            }
+          } catch {}
+          return optimistic;
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. Cloud Save Sync (cloud_saves)
+        // ---------------------------------------------------------------------
+        async upsertCloudSave(syncCode, name, saveData) {
+          const cleanCode = this.normalizeSyncCode(syncCode || this.getSyncCode());
+          if (cleanCode.length !== 6) return { ok: false, error: 'Invalid sync code' };
+          const payload = {
+            sync_code: cleanCode,
+            name: this.normalizeName(name),
+            save_data: saveData && typeof saveData === 'object' ? saveData : {}
+          };
+
+          if (!SUPABASE_URL || !SUPABASE_ANON_KEY || typeof fetch !== 'function') {
+            return { ok: false, error: 'Offline mode' };
+          }
+          try {
+            const res = await this._timedFetch(`${SUPABASE_URL}/rest/v1/cloud_saves`, {
+              method: 'POST',
+              headers: this._headers({
+                'Content-Type': 'application/json',
+                Prefer: 'resolution=merge-duplicates,return=minimal'
+              }),
+              body: JSON.stringify(payload)
+            }, 5000);
+            if (!res.ok) {
+              const errText = await res.text().catch(() => '');
+              return { ok: false, error: this._formatHttpError('Cloud save failed', res, errText) };
+            }
+            return { ok: true, sync_code: cleanCode };
+          } catch (err) {
+            return { ok: false, error: `Cloud save error: ${err?.message || err}` };
+          }
+        }
+
+        async fetchCloudSave(syncCode) {
+          const cleanCode = this.normalizeSyncCode(syncCode);
+          if (cleanCode.length !== 6) {
+            return { ok: false, error: 'Enter a 6-character alphanumeric code.' };
+          }
+          if (!SUPABASE_URL || !SUPABASE_ANON_KEY || typeof fetch !== 'function') {
+            return { ok: false, error: 'Cannot load cloud save while offline.' };
+          }
+          try {
+            const res = await this._timedFetch(
+              `${SUPABASE_URL}/rest/v1/cloud_saves?sync_code=eq.${encodeURIComponent(cleanCode)}&select=sync_code,name,save_data`,
+              { method: 'GET', headers: this._headers() },
+              5000
+            );
+            if (!res.ok) {
+              const errText = await res.text().catch(() => '');
+              return { ok: false, error: this._formatHttpError('Cloud load failed', res, errText) };
+            }
+            const rows = await res.json();
+            if (!Array.isArray(rows) || rows.length === 0) {
+              return { ok: false, error: `No cloud save found for code "${cleanCode}".` };
+            }
+            return { ok: true, row: rows[0] };
+          } catch (err) {
+            return { ok: false, error: `Cloud load error: ${err?.message || err}` };
+          }
         }
       }
 
@@ -2777,6 +3506,21 @@
             color: colors[Math.floor(Math.random() * colors.length)],
             size: 4 + Math.random() * 3.5,
             gravity: -40
+          });
+        }
+
+        solarTrail(x, y, vx = 0) {
+          const colors = ['#fffbeb', '#fde047', '#fb923c', '#f97316'];
+          this._pushParticle({
+            x: x + (Math.random() - 0.5) * 10,
+            y: y + (Math.random() - 0.5) * 12,
+            vx: -Math.sign(vx || 1) * (18 + Math.random() * 34) + (Math.random() - 0.5) * 20,
+            vy: -18 - Math.random() * 32,
+            life: 0,
+            maxLife: 0.2 + Math.random() * 0.16,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 3 + Math.random() * 2.5,
+            gravity: -25
           });
         }
 
@@ -4799,6 +5543,8 @@
           this.empFlickerTimer = 0;
           this.jamSmokeTimer = 0;
           this.noDoubleJumpCurse = false;
+          this.solarSkinActive = false;
+          this.lastRecordedMoveDir = null;
           this.reset(x, y);
         }
 
@@ -4822,6 +5568,7 @@
           this.airCombo = 0;
           this.feverTimer = 0;
           this.bounceLockTimer = 0;
+          this.lastRecordedMoveDir = null;
           this.maxFuel = 1.0 + Math.max(0, this.upgrades.jetpackTier - 1) * 0.55;
           this.fuel = this.maxFuel;
           this.scaleX = 1;
@@ -4836,7 +5583,7 @@
           this.fuel = this.maxFuel;
         }
 
-        update(dt, input, level, particles, sound, cam, time, onShoot, autoRun = false, droneAccelY = 0) {
+        update(dt, input, level, particles, sound, cam, time, onShoot, autoRun = false, droneAccelY = 0, onInputAction = null) {
           this.prevBottom = this.y + this.h;
           this.maxFuel = 1.0 + Math.max(0, this.upgrades.jetpackTier - 1) * 0.55;
 
@@ -4854,6 +5601,8 @@
             if (Math.random() < 0.7) {
               particles.feverFlame(this.x + this.w * 0.5, this.y + this.h * 0.5);
             }
+          } else if (this.solarSkinActive && (Math.abs(this.vx) > 25 || !this.grounded) && Math.random() < 0.45) {
+            particles.solarTrail(this.x + this.w * 0.5, this.y + this.h * 0.5, this.vx);
           }
           if (this.bounceLockTimer > 0) this.bounceLockTimer = Math.max(0, this.bounceLockTimer - dt);
           if (this.jetpackJammed && this.upgrades.jetpackTier > 0) {
@@ -4869,6 +5618,10 @@
           const manualDir = (input.isDown('right') ? 1 : 0) - (input.isDown('left') ? 1 : 0);
           const effectiveAutoRun = autoRun && this.bounceLockTimer <= 0;
           const moveDir = manualDir !== 0 ? manualDir : (effectiveAutoRun ? 1 : 0);
+          if (onInputAction && moveDir !== this.lastRecordedMoveDir) {
+            this.lastRecordedMoveDir = moveDir;
+            onInputAction(moveDir > 0 ? 'dir_r' : moveDir < 0 ? 'dir_l' : 'dir_0');
+          }
           const maxSpeed = 290 * speedMult;
           const accel = (this.grounded ? 2350 : 1650) * speedMult;
           const friction = this.grounded ? 2500 : (this.bounceLockTimer > 0 ? 90 : 520);
@@ -4917,6 +5670,7 @@
                 this.scaleY = 1.25;
                 particles.doubleJumpRing(this.x + this.w * 0.5, this.y + this.h);
                 sound.doubleJump();
+                if (onInputAction) onInputAction('djump');
                 didDoubleJump = true;
               } else {
                 this.jumpBufferTimer = 0.12;
@@ -4942,6 +5696,7 @@
             this.scaleY = 1.28;
             particles.dust(this.x + this.w * 0.5, this.y + this.h, this.facing);
             sound.jump();
+            if (onInputAction) onInputAction('jump');
           }
 
           if (input.justReleased('jump')) {
@@ -4950,6 +5705,7 @@
           }
 
           // Jetpack Thrust
+          const wasJetpacking = this.jetpacking;
           const continuousHoldJet = this.jumpHoldTimer >= 0.22 && this.vy >= -180;
           const canJetThrust = this.upgrades.jetpackTier > 0 && !this.jetpackJammed && this.empFlickerTimer <= 0 && !this.grounded && this.fuel > 0;
           const wantJet = canJetThrust && !didDoubleJump && input.isDown('jump') && (this.airJumpArmed || continuousHoldJet);
@@ -4972,6 +5728,9 @@
             if (Math.abs(this.vy) < 70 && input.isDown('jump') && !this.grounded) gMult = 0.68;
             else if (this.vy > 0) gMult = 1.24;
             this.vy = Math.min(760, this.vy + baseG * gMult * dt);
+          }
+          if (onInputAction && wasJetpacking !== this.jetpacking) {
+            onInputAction(this.jetpacking ? 'jet_on' : 'jet_off');
           }
 
           // Apply Gravity / Magnet Drone field forces on airborne player
@@ -5107,6 +5866,18 @@
             ctx.arc(footX, footY - 17, rad, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
+          } else if (this.solarSkinActive) {
+            ctx.save();
+            const rad = 23 + Math.sin(time * 10) * 3;
+            const g = ctx.createRadialGradient(footX, footY - 17, 3, footX, footY - 17, rad);
+            g.addColorStop(0, 'rgba(253, 224, 71, 0.38)');
+            g.addColorStop(0.6, 'rgba(249, 115, 22, 0.16)');
+            g.addColorStop(1, 'rgba(249, 115, 22, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(footX, footY - 17, rad, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
           }
           Player.renderCharacter(ctx, footX, footY, {
             facing: this.facing,
@@ -5117,13 +5888,14 @@
             runAnim: this.runAnim,
             scarfWave: this.scarfWave,
             time,
-            color: this.feverTimer > 0 ? '#fef08a' : '#f59e0b',
-            visor: 'dual',
+            color: this.feverTimer > 0 ? '#fef08a' : this.solarSkinActive ? '#ff6b1a' : '#f59e0b',
+            visor: this.solarSkinActive ? 'solar' : 'dual',
             hasJetpack: this.upgrades.jetpackTier > 0,
             jetpackJammed: this.jetpackJammed,
             empFlicker: this.empFlickerTimer > 0,
             hasGun: this.upgrades.ammo > 0,
-            hasBoots: this.upgrades.bootsTier > 0
+            hasBoots: this.upgrades.bootsTier > 0,
+            solarSkin: this.solarSkinActive
           });
         }
 
@@ -5135,9 +5907,13 @@
           ctx.scale(this.scaleX, this.scaleY);
           const faceX = this.facing > 0 ? -3 : -8;
           const eyeShift = this.facing > 0 ? 1 : -1;
-          ctx.fillStyle = this.feverTimer > 0 ? '#fef08a' : '#fde68a';
-          ctx.fillRect(faceX + 2 + eyeShift, -28.5, 2.5, 4);
-          ctx.fillRect(faceX + 6.5 + eyeShift, -28.5, 2.5, 4);
+          ctx.fillStyle = this.feverTimer > 0 ? '#fef08a' : this.solarSkinActive ? '#fed7aa' : '#fde68a';
+          if (this.solarSkinActive) {
+            ctx.fillRect(faceX + 1.5 + eyeShift, -28.2, 8, 3);
+          } else {
+            ctx.fillRect(faceX + 2 + eyeShift, -28.5, 2.5, 4);
+            ctx.fillRect(faceX + 6.5 + eyeShift, -28.5, 2.5, 4);
+          }
           if (this.upgrades.jetpackTier > 0) {
             ctx.fillStyle = this.jetpackJammed ? '#ef4444' : this.empFlickerTimer > 0 ? '#38bdf8' : '#f59e0b';
             ctx.fillRect(-this.facing * 12 - 2, -22, 5, 3);
@@ -5153,7 +5929,7 @@
         }
 
         static renderCharacter(ctx, footX, footY, opts) {
-          const { facing, scaleX, scaleY, vx, grounded, runAnim, scarfWave, time, color, visor, hasJetpack, jetpackJammed, empFlicker, hasGun, hasBoots } = opts;
+          const { facing, scaleX, scaleY, vx, grounded, runAnim, scarfWave, time, color, visor, hasJetpack, jetpackJammed, empFlicker, hasGun, hasBoots, solarSkin } = opts;
           ctx.save();
           ctx.translate(footX, footY);
           ctx.scale(scaleX, scaleY);
@@ -5185,7 +5961,7 @@
           ctx.fillRect(2 - stride * 0.5, -9, 5, 9);
 
           // Torso
-          ctx.fillStyle = '#1e293b';
+          ctx.fillStyle = solarSkin ? '#271711' : '#1e293b';
           ctx.beginPath();
           ctx.roundRect(-11, -24, 22, 17, 5);
           ctx.fill();
@@ -5195,10 +5971,15 @@
           ctx.fillRect(-10, -21, 20, 4);
 
           // Hood & Head
-          ctx.fillStyle = '#334155';
+          ctx.fillStyle = solarSkin ? '#432013' : '#334155';
           ctx.beginPath();
           ctx.roundRect(-10, -34, 20, 14, [7, 7, 4, 4]);
           ctx.fill();
+
+          if (solarSkin) {
+            ctx.fillStyle = '#fb923c';
+            ctx.fillRect(-7, -35, 14, 2.5);
+          }
 
           if (visor === 'crest') {
             ctx.fillStyle = color;
@@ -5215,7 +5996,7 @@
 
           const blinking = Math.sin(time * 2.1) > 0.985;
           const eyeShift = facing > 0 ? 1 : -1;
-          ctx.fillStyle = visor === 'visor' ? '#38bdf8' : '#fde68a';
+          ctx.fillStyle = visor === 'visor' ? '#38bdf8' : visor === 'solar' ? '#fb923c' : '#fde68a';
           if (blinking) {
             ctx.fillRect(faceX + 2, -27, 7, 1.5);
           } else if (visor === 'cyclops') {
@@ -5224,6 +6005,11 @@
             ctx.fill();
           } else if (visor === 'visor') {
             ctx.fillRect(faceX + 1.5 + eyeShift, -28, 8, 2.8);
+          } else if (visor === 'solar') {
+            ctx.fillStyle = '#f97316';
+            ctx.fillRect(faceX + 1 + eyeShift, -28.5, 9, 3.6);
+            ctx.fillStyle = '#fffbeb';
+            ctx.fillRect(faceX + 2 + eyeShift, -27.7, 7, 1.8);
           } else {
             ctx.fillRect(faceX + 2 + eyeShift, -28.5, 2.5, 4);
             ctx.fillRect(faceX + 6.5 + eyeShift, -28.5, 2.5, 4);
@@ -5237,6 +6023,170 @@
             ctx.fillRect(facing > 0 ? 6 : -9, -15, 3, 4);
           }
 
+          ctx.restore();
+        }
+      }
+
+      // =========================================================================
+      // GHOST RUNNER (Playback of Fastest Cloud Clear Input Log)
+      // =========================================================================
+      class GhostRunner {
+        constructor(ghostRow, level) {
+          this.name = String(ghostRow?.name || 'Shadow').trim().slice(0, 16) || 'Shadow';
+          this.clearMs = Math.max(100, Number(ghostRow?.clear_ms) || 1000);
+          this.events = Array.isArray(ghostRow?.input_log)
+            ? ghostRow.input_log
+                .filter((ev) => Array.isArray(ev) && ev.length >= 2)
+                .map((ev) => [Math.max(0, Number(ev[0]) || 0), String(ev[1])])
+                .sort((a, b) => a[0] - b[0])
+            : [];
+          this.hasDirEvents = this.events.some((ev) => ev[1] === 'dir_r' || ev[1] === 'dir_l' || ev[1] === 'dir_0');
+          this.w = 26;
+          this.h = 34;
+          this.x = level.spawn.x;
+          this.y = level.spawn.y;
+          this.prevBottom = this.y + this.h;
+          this.vx = 0;
+          this.vy = 0;
+          this.facing = 1;
+          this.grounded = false;
+          this.moveDir = this.hasDirEvents ? 0 : 1;
+          this.jetHold = false;
+          this.elapsedMs = 0;
+          this.eventIdx = 0;
+          this.finished = false;
+          this.runAnim = 0;
+          this.scarfWave = 0;
+        }
+
+        update(dt, level) {
+          if (this.finished) return;
+          this.elapsedMs += dt * 1000;
+          this.prevBottom = this.y + this.h;
+
+          while (this.eventIdx < this.events.length && this.events[this.eventIdx][0] <= this.elapsedMs) {
+            const action = this.events[this.eventIdx][1];
+            this.eventIdx++;
+            if (action === 'jump' || action === 'djump') {
+              this.vy = -585;
+              this.grounded = false;
+            } else if (action === 'jet_on') {
+              this.jetHold = true;
+            } else if (action === 'jet_off') {
+              this.jetHold = false;
+            } else if (action === 'dir_r') {
+              this.moveDir = 1;
+            } else if (action === 'dir_l') {
+              this.moveDir = -1;
+            } else if (action === 'dir_0') {
+              this.moveDir = 0;
+            }
+          }
+
+          if (this.moveDir !== 0) {
+            this.facing = this.moveDir;
+            this.vx += this.moveDir * (this.grounded ? 2350 : 1650) * dt;
+            if (Math.abs(this.vx) > 290) this.vx = this.moveDir * 290;
+          } else {
+            const decel = (this.grounded ? 2500 : 520) * dt;
+            if (Math.abs(this.vx) <= decel) this.vx = 0;
+            else this.vx -= Math.sign(this.vx) * decel;
+          }
+
+          if (this.jetHold && !this.grounded) {
+            this.vy = Math.max(-340, this.vy - 2450 * dt);
+          } else {
+            this.vy = Math.min(760, this.vy + (this.vy > 0 ? 1885 : 1520) * dt);
+          }
+
+          this.x = Math.max(0, Math.min(level.width - this.w, this.x + this.vx * dt));
+          const topRow = Math.floor((this.y + 2) / TILE);
+          const botRow = Math.floor((this.y + this.h - 2) / TILE);
+          if (this.vx > 0) {
+            const rc = Math.floor((this.x + this.w) / TILE);
+            for (let r = topRow; r <= botRow; r++) {
+              if (level.isSolid(rc, r)) { this.x = rc * TILE - this.w; this.vx = 0; break; }
+            }
+          } else if (this.vx < 0) {
+            const lc = Math.floor(this.x / TILE);
+            for (let r = topRow; r <= botRow; r++) {
+              if (level.isSolid(lc, r)) { this.x = (lc + 1) * TILE; this.vx = 0; break; }
+            }
+          }
+
+          this.y += this.vy * dt;
+          this.grounded = false;
+          const leftCol = Math.floor((this.x + 2) / TILE);
+          const rightCol = Math.floor((this.x + this.w - 2) / TILE);
+          if (this.vy >= 0) {
+            const br = Math.floor((this.y + this.h) / TILE);
+            for (let c = leftCol; c <= rightCol; c++) {
+              if (level.isSolid(c, br)) { this.y = br * TILE - this.h; this.vy = 0; this.grounded = true; break; }
+            }
+          } else {
+            const tr = Math.floor(this.y / TILE);
+            for (let c = leftCol; c <= rightCol; c++) {
+              if (level.isSolid(c, tr)) { this.y = (tr + 1) * TILE; this.vy = 0; break; }
+            }
+          }
+          for (const plat of level.movingPlatforms) {
+            if (this.x < plat.x + plat.w && this.x + this.w > plat.x && this.y < plat.y + plat.h && this.y + this.h > plat.y) {
+              if (this.vy >= 0 && this.prevBottom <= plat.y + 14) {
+                this.y = plat.y - this.h;
+                this.vy = 0;
+                this.grounded = true;
+              }
+            }
+          }
+
+          if (level.portal && Math.hypot(this.x + this.w * 0.5 - level.portal.x, this.y + this.h * 0.5 - level.portal.y) < 32) {
+            this.finished = true;
+          } else if (this.y > level.height + 60) {
+            this.finished = true;
+          }
+
+          if (this.grounded && Math.abs(this.vx) > 25) this.runAnim += dt * (Math.abs(this.vx) / 28);
+          else this.runAnim = 0;
+          this.scarfWave += dt * (4 + Math.abs(this.vx) * 0.04);
+        }
+
+        draw(ctx, cam, time) {
+          if (this.finished) return;
+          const footX = this.x + this.w * 0.5 - cam.x;
+          const footY = this.y + this.h - cam.y;
+          ctx.save();
+          ctx.globalAlpha = 0.44;
+          const g = ctx.createRadialGradient(footX, footY - 17, 2, footX, footY - 17, 24);
+          g.addColorStop(0, 'rgba(103, 232, 249, 0.55)');
+          g.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(footX, footY - 17, 24, 0, Math.PI * 2);
+          ctx.fill();
+
+          Player.renderCharacter(ctx, footX, footY, {
+            facing: this.facing,
+            scaleX: 1,
+            scaleY: 1,
+            vx: this.vx,
+            grounded: this.grounded,
+            runAnim: this.runAnim,
+            scarfWave: this.scarfWave,
+            time,
+            color: '#38bdf8',
+            visor: 'visor',
+            hasJetpack: this.jetHold,
+            jetpackJammed: false,
+            empFlicker: false,
+            hasGun: false,
+            hasBoots: false
+          });
+
+          ctx.globalAlpha = 0.78;
+          ctx.fillStyle = '#bae6fd';
+          ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`GHOST · ${this.name}`, footX, footY - 40);
           ctx.restore();
         }
       }
@@ -5683,13 +6633,18 @@
           this.state = 'START';
           this.previousStateBeforeSettings = 'PLAYING';
           this.previousStateBeforeLeaderboard = 'START';
+          this.runMode = 'standard';
+          this.dailyDateKey = this.leaderboard.getDailyDateKey();
           this.stage = 1;
-          this.seed = Math.floor(1000 + Math.random() * 8999);
+          this.standardSeed = Math.floor(1000 + Math.random() * 8999);
+          this.seed = this.standardSeed;
           this.score = 0;
           this.coins = 0;
           this.lives = 3;
           this.maxLives = 3;
           this.runKills = 0;
+          this.runMercs = 0;
+          this.runFlies = 0;
           this.runEscapes = 0;
           this.time = 0;
           this.transitionFlash = 0;
@@ -5700,7 +6655,27 @@
           this.nextStageBounty = 'NONE';
           this.activeBounty = BOUNTIES.NONE;
           this.scoreSubmittedForRun = false;
+          this.bountySubmittedForRun = false;
           this.lastSubmittedRun = null;
+          this.leaderboardTab = 'global';
+          this.syncCode = this.leaderboard.getSyncCode();
+          this.pendingCloudRunCarryover = false;
+          this.personalBestStage = 1;
+          this.personalBestScore = 0;
+
+          this.globalStats = this.leaderboard.readCachedGlobalStats();
+          this.solarSkinUnlocked = Boolean(this.globalStats.solarUnlocked);
+          this.solarSkinEnabled = (() => {
+            try { return localStorage.getItem('embervile_solar_skin_enabled_v1') === '1'; } catch { return false; }
+          })();
+
+          this.stageElapsedMs = 0;
+          this.stageInputLog = [];
+          this.ghostRunner = null;
+          this.bestGhostClearMs = Infinity;
+          this._ghostLoadToken = 0;
+          this.deathBeacons = [];
+          this._deathLoadToken = 0;
 
           this.projectiles = [];
           this.enemyFireballs = [];
@@ -5717,6 +6692,7 @@
 
           this.level = LevelGenerator.generate(this.stage, this.seed, 'NONE');
           this.player = new Player(this.level.spawn.x, this.level.spawn.y);
+          this.player.solarSkinActive = this.solarSkinUnlocked && this.solarSkinEnabled;
 
           this._resizeCanvas();
           this.camera.reset(this.player, this.level, this.viewW, this.viewH);
@@ -5727,6 +6703,7 @@
           this._syncHUD();
           this._syncSettingsUI();
           this._syncRotatePrompt();
+          this._refreshGlobalStatsUI();
 
           this.lastFrame = performance.now();
           requestAnimationFrame((now) => this._loop(now));
@@ -5819,6 +6796,11 @@
             coins: document.getElementById('hudCoins'),
             score: document.getElementById('hudScore'),
             startSeedLabel: document.getElementById('startSeedLabel'),
+            bountyTotals: document.getElementById('bountyTotals'),
+            bountyFill: document.getElementById('bountyFill'),
+            bountyGoalText: document.getElementById('bountyGoalText'),
+            btnSolarSkin: document.getElementById('btnSolarSkin'),
+            btnStartDaily: document.getElementById('btnStartDaily'),
             startBountyStatus: document.getElementById('startBountyStatus'),
             startBountyGrid: document.getElementById('startBountyGrid'),
             startRunnerName: document.getElementById('startRunnerName'),
@@ -5826,6 +6808,11 @@
             shopBountyStatus: document.getElementById('shopBountyStatus'),
             shopBountyGrid: document.getElementById('shopBountyGrid'),
             settingsLevelLabel: document.getElementById('settingsLevelLabel'),
+            settingsSyncCode: document.getElementById('settingsSyncCode'),
+            btnCopySyncCode: document.getElementById('btnCopySyncCode'),
+            loadSyncCodeInput: document.getElementById('loadSyncCodeInput'),
+            btnLoadSyncCode: document.getElementById('btnLoadSyncCode'),
+            syncCodeStatus: document.getElementById('syncCodeStatus'),
             btnSettingAudio: document.getElementById('btnSettingAudio'),
             btnSettingShake: document.getElementById('btnSettingShake'),
             btnSettingAutoRun: document.getElementById('btnSettingAutoRun'),
@@ -5842,6 +6829,10 @@
             goLbList: document.getElementById('goLbList'),
             runnerNameInput: document.getElementById('runnerNameInput'),
             btnSaveScore: document.getElementById('btnSaveScore'),
+            lbModalKicker: document.getElementById('lbModalKicker'),
+            lbModalTitle: document.getElementById('lbModalTitle'),
+            btnLbTabGlobal: document.getElementById('btnLbTabGlobal'),
+            btnLbTabDaily: document.getElementById('btnLbTabDaily'),
             lbModalSource: document.getElementById('lbModalSource'),
             lbModalNotice: document.getElementById('lbModalNotice'),
             lbModalList: document.getElementById('lbModalList')
@@ -5852,9 +6843,24 @@
             this._syncRotatePrompt();
           });
 
-          const startAction = () => { this.sound.unlock(); this.startNewRun(); };
+          const startAction = () => { this.sound.unlock(); this.startNewRun('standard'); };
+          const startDailyAction = () => { this.sound.unlock(); this.startNewRun('daily'); };
           document.getElementById('btnStart').addEventListener('click', startAction);
-          document.getElementById('btnGameOverRestart').addEventListener('click', startAction);
+          this.ui.btnStartDaily?.addEventListener('click', startDailyAction);
+          document.getElementById('btnGameOverRestart').addEventListener('click', () => {
+            this.sound.unlock();
+            this.startNewRun(this.runMode);
+          });
+
+          this.ui.btnSolarSkin?.addEventListener('click', () => {
+            this.sound.unlock();
+            if (!this.solarSkinUnlocked) return;
+            this.solarSkinEnabled = !this.solarSkinEnabled;
+            try { localStorage.setItem('embervile_solar_skin_enabled_v1', this.solarSkinEnabled ? '1' : '0'); } catch {}
+            this.player.solarSkinActive = this.solarSkinEnabled;
+            this._renderCommunityBountyUI();
+            this._saveCloudProgress();
+          });
 
           const savedCallsign = this.leaderboard.getSavedName();
           if (this.ui.startRunnerName) this.ui.startRunnerName.value = savedCallsign;
@@ -5907,15 +6913,23 @@
 
           document.getElementById('btnToggleStartLb').addEventListener('click', () => {
             this.sound.unlock();
-            this._openLeaderboard('START');
+            this._openLeaderboard('START', 'global');
           });
           document.getElementById('btnGameOverLb')?.addEventListener('click', () => {
             this.sound.unlock();
-            this._openLeaderboard('GAME_OVER');
+            this._openLeaderboard('GAME_OVER', this.runMode === 'daily' ? 'daily' : 'global');
+          });
+          this.ui.btnLbTabGlobal?.addEventListener('click', () => {
+            this.sound.unlock();
+            this._setLeaderboardTab('global');
+          });
+          this.ui.btnLbTabDaily?.addEventListener('click', () => {
+            this.sound.unlock();
+            this._setLeaderboardTab('daily');
           });
           document.getElementById('btnRefreshLb')?.addEventListener('click', () => {
             this.sound.unlock();
-            this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun, this.ui.lbModalNotice);
+            this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun, this.ui.lbModalNotice, this.leaderboardTab);
           });
           document.getElementById('btnCloseLb')?.addEventListener('click', () => {
             this.sound.unlock();
@@ -5931,7 +6945,7 @@
               this.ui.btnSaveScore.disabled = true;
               this.ui.btnSaveScore.textContent = 'Saving...';
               this.lastSubmittedRun = { name, stage: this.stage, kills: this.runKills, score: runScore };
-              const res = await this.leaderboard.submitRun(name, this.stage, this.runKills, runScore);
+              const res = await this._submitCurrentRunToCloud(name, this.stage, this.runKills, runScore);
               if (res.submittedName) {
                 this.lastSubmittedRun.name = res.submittedName;
                 if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = res.submittedName;
@@ -5941,8 +6955,35 @@
               this.ui.btnSaveScore.textContent = res.action === 'kept_best' ? 'PB Kept' : (res.noticeTone === 'error' ? 'Error' : 'Saved');
               this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.lastSubmittedRun, this.ui.goLbNotice, res.statusText, res.noticeTone);
               this._renderLeaderboardList(this.ui.lbModalList, this.ui.lbModalSource, res.entries, res.source, this.lastSubmittedRun, this.ui.lbModalNotice, res.statusText, res.noticeTone);
+              this._saveCloudProgress();
             });
           }
+
+          // Settings Cloud Sync Code Controls
+          this.ui.btnCopySyncCode?.addEventListener('click', async () => {
+            this.sound.unlock();
+            const code = this.syncCode;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(code);
+              }
+            } catch {}
+            this.ui.btnCopySyncCode.textContent = 'Copied!';
+            if (this.ui.syncCodeStatus) this.ui.syncCodeStatus.textContent = `Copied Sync Code "${code}" to clipboard.`;
+            setTimeout(() => {
+              if (this.ui.btnCopySyncCode) this.ui.btnCopySyncCode.textContent = 'Copy Code';
+            }, 1500);
+          });
+
+          this.ui.loadSyncCodeInput?.addEventListener('input', (e) => {
+            e.target.value = this.leaderboard.normalizeSyncCode(e.target.value);
+          });
+
+          this.ui.btnLoadSyncCode?.addEventListener('click', async () => {
+            this.sound.unlock();
+            const rawCode = this.ui.loadSyncCodeInput?.value || '';
+            await this._loadCloudSaveByCode(rawCode);
+          });
 
           // Settings Gear Menu Controls
           const btnSettings = document.getElementById('btnSettings');
@@ -5984,7 +7025,9 @@
 
           this.ui.btnSettingSeed.addEventListener('click', () => {
             this.sound.unlock();
-            this.seed = Math.floor(1000 + Math.random() * 8999);
+            this.runMode = 'standard';
+            this.standardSeed = Math.floor(1000 + Math.random() * 8999);
+            this.seed = this.standardSeed;
             const returnTo = this.previousStateBeforeSettings || 'PLAYING';
             if (returnTo === 'START') {
               this.loadStage(this.stage);
@@ -5999,7 +7042,7 @@
 
           this.ui.btnSettingReset.addEventListener('click', () => {
             this.sound.unlock();
-            this.startNewRun();
+            this.startNewRun(this.runMode);
           });
 
           // Next Stage from Shop
@@ -6057,19 +7100,180 @@
           }
         }
 
-        async _openLeaderboard(fromState = this.state) {
+        async _openLeaderboard(fromState = this.state, tab = 'global') {
           this.previousStateBeforeLeaderboard = fromState;
+          this.leaderboardTab = tab === 'daily' ? 'daily' : 'global';
+          this._syncLeaderboardTabUI();
           this._setState('LEADERBOARD');
           if (this.ui.lbModalNotice) this.ui.lbModalNotice.style.display = 'none';
           if (this.ui.lbModalList) {
             this.ui.lbModalList.innerHTML = '<div class="lb-empty">Loading Top 15 runs...</div>';
           }
-          await this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun, this.ui.lbModalNotice);
+          await this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun, this.ui.lbModalNotice, this.leaderboardTab);
         }
 
-        async _refreshLeaderboard(listEl, sourceEl, highlightEntry = null, noticeEl = null) {
-          const res = await this.leaderboard.fetchTop(15);
+        _syncLeaderboardTabUI() {
+          const isDaily = this.leaderboardTab === 'daily';
+          const dateKey = this.leaderboard.getDailyDateKey();
+          this.ui.btnLbTabGlobal?.classList.toggle('active', !isDaily);
+          this.ui.btnLbTabDaily?.classList.toggle('active', isDaily);
+          if (this.ui.btnLbTabGlobal) this.ui.btnLbTabGlobal.setAttribute('aria-selected', String(!isDaily));
+          if (this.ui.btnLbTabDaily) this.ui.btnLbTabDaily.setAttribute('aria-selected', String(isDaily));
+          if (this.ui.lbModalKicker) {
+            this.ui.lbModalKicker.textContent = isDaily
+              ? `Daily Seed (${dateKey}) · Seed #${this.leaderboard.computeDailySeed(dateKey)}`
+              : 'Top 15 Runs · Ranked by Score & Stage';
+          }
+          if (this.ui.lbModalTitle) {
+            this.ui.lbModalTitle.textContent = isDaily ? `Daily Top 15 (${dateKey})` : 'Hall of Runners';
+          }
+        }
+
+        async _setLeaderboardTab(tab) {
+          this.leaderboardTab = tab === 'daily' ? 'daily' : 'global';
+          this._syncLeaderboardTabUI();
+          if (this.ui.lbModalList) {
+            this.ui.lbModalList.innerHTML = '<div class="lb-empty">Loading Top 15 runs...</div>';
+          }
+          await this._refreshLeaderboard(this.ui.lbModalList, this.ui.lbModalSource, this.lastSubmittedRun, this.ui.lbModalNotice, this.leaderboardTab);
+        }
+
+        async _refreshLeaderboard(listEl, sourceEl, highlightEntry = null, noticeEl = null, tab = 'global') {
+          const res = tab === 'daily'
+            ? await this.leaderboard.fetchDailyTop(this.leaderboard.getDailyDateKey(), 15)
+            : await this.leaderboard.fetchTop(15);
           this._renderLeaderboardList(listEl, sourceEl, res.entries, res.source, highlightEntry, noticeEl, res.error, res.noticeTone);
+        }
+
+        async _submitCurrentRunToCloud(name, stage, kills, runScore) {
+          const globalRes = await this.leaderboard.submitRun(name, stage, kills, runScore);
+          if (this.runMode === 'daily') {
+            const finalName = globalRes.submittedName || name;
+            const dailyRes = await this.leaderboard.submitDailyRun(this.dailyDateKey, finalName, stage, kills, runScore);
+            return dailyRes;
+          }
+          return globalRes;
+        }
+
+        async _refreshGlobalStatsUI() {
+          this._renderCommunityBountyUI();
+          const stats = await this.leaderboard.fetchGlobalStats();
+          this.globalStats = stats;
+          if (stats.solarUnlocked) this.solarSkinUnlocked = true;
+          this.player.solarSkinActive = this.solarSkinUnlocked && this.solarSkinEnabled;
+          this._renderCommunityBountyUI();
+        }
+
+        _renderCommunityBountyUI() {
+          const mercs = Math.max(0, Number(this.globalStats?.total_mercs) || 0);
+          const flies = Math.max(0, Number(this.globalStats?.total_flies) || 0);
+          const pct = Math.max(0, Math.min(100, (mercs / SOLAR_FLARE_GOAL) * 100));
+          if (this.ui.bountyTotals) {
+            this.ui.bountyTotals.textContent = `Mercs: ${mercs.toLocaleString()} · Flies: ${flies.toLocaleString()}`;
+          }
+          if (this.ui.bountyFill) {
+            this.ui.bountyFill.style.width = `${pct}%`;
+          }
+          const unlocked = this.solarSkinUnlocked || mercs >= SOLAR_FLARE_GOAL;
+          this.solarSkinUnlocked = unlocked;
+          if (this.ui.bountyGoalText) {
+            this.ui.bountyGoalText.textContent = unlocked
+              ? 'Community Bounty Complete — Solar Flare Skin Unlocked!'
+              : `${mercs.toLocaleString()} / ${SOLAR_FLARE_GOAL} Mercs for Solar Flare Skin`;
+          }
+          if (this.ui.btnSolarSkin) {
+            this.ui.btnSolarSkin.disabled = !unlocked;
+            this.ui.btnSolarSkin.classList.toggle('active', unlocked && this.solarSkinEnabled);
+            this.ui.btnSolarSkin.textContent = !unlocked
+              ? `Locked (${Math.min(mercs, SOLAR_FLARE_GOAL)}/${SOLAR_FLARE_GOAL})`
+              : (this.solarSkinEnabled ? 'Solar Flare: ON' : 'Solar Flare: OFF');
+          }
+        }
+
+        _buildSavePayload() {
+          return {
+            coins: this.coins,
+            upgrades: { ...this.player.upgrades },
+            maxLives: this.maxLives,
+            lives: this.lives,
+            solarSkinUnlocked: this.solarSkinUnlocked,
+            solarSkinEnabled: this.solarSkinEnabled,
+            bestStage: Math.max(this.personalBestStage, this.stage),
+            bestScore: Math.max(this.personalBestScore, this._computeRunScore()),
+            updatedAt: new Date().toISOString()
+          };
+        }
+
+        async _saveCloudProgress() {
+          const callsign = this.leaderboard.normalizeName(this.ui.startRunnerName?.value || this.ui.runnerNameInput?.value || this.leaderboard.getSavedName());
+          const payload = this._buildSavePayload();
+          const res = await this.leaderboard.upsertCloudSave(this.syncCode, callsign, payload);
+          if (res.ok && this.ui.syncCodeStatus) {
+            this.ui.syncCodeStatus.textContent = `Cloud save synced (${this.syncCode}).`;
+          }
+          return res;
+        }
+
+        async _loadCloudSaveByCode(rawCode) {
+          const cleanCode = this.leaderboard.normalizeSyncCode(rawCode);
+          if (cleanCode.length !== 6) {
+            if (this.ui.syncCodeStatus) this.ui.syncCodeStatus.textContent = 'Enter a valid 6-character code.';
+            return false;
+          }
+          if (this.ui.syncCodeStatus) this.ui.syncCodeStatus.textContent = `Loading save ${cleanCode}...`;
+          const res = await this.leaderboard.fetchCloudSave(cleanCode);
+          if (!res.ok || !res.row) {
+            if (this.ui.syncCodeStatus) this.ui.syncCodeStatus.textContent = res.error || 'Could not load cloud save.';
+            return false;
+          }
+
+          const row = res.row;
+          const sd = row.save_data && typeof row.save_data === 'object' ? row.save_data : {};
+          this.syncCode = this.leaderboard.setSyncCode(row.sync_code || cleanCode) || cleanCode;
+          if (row.name) {
+            const cleanName = this.leaderboard.normalizeName(row.name);
+            this.leaderboard.saveName(cleanName);
+            this.leaderboard._markOwnedName(cleanName);
+            if (this.ui.startRunnerName) this.ui.startRunnerName.value = cleanName;
+            if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = cleanName;
+          }
+
+          const u = sd.upgrades && typeof sd.upgrades === 'object' ? sd.upgrades : {};
+          this.coins = Math.max(0, Math.round(Number(sd.coins) || 0));
+          this.maxLives = Math.max(3, Math.min(5, Math.round(Number(sd.maxLives) || 3)));
+          this.lives = Math.max(1, Math.min(this.maxLives, Math.round(Number(sd.lives) || this.maxLives)));
+          this.player.upgrades = {
+            jetpackTier: Math.max(0, Math.min(3, Math.round(Number(u.jetpackTier) || 0))),
+            magnetTier: Math.max(0, Math.min(2, Math.round(Number(u.magnetTier) || 0))),
+            bootsTier: Math.max(0, Math.min(2, Math.round(Number(u.bootsTier) || 0))),
+            ammo: Math.max(0, Math.min(6, Math.round(Number(u.ammo) || 0))),
+            maxAmmo: 6
+          };
+          this.player.syncUpgrades();
+
+          if (sd.solarSkinUnlocked) {
+            this.solarSkinUnlocked = true;
+            try { localStorage.setItem(SOLAR_UNLOCK_STORAGE_KEY, '1'); } catch {}
+          }
+          if (typeof sd.solarSkinEnabled === 'boolean') {
+            this.solarSkinEnabled = sd.solarSkinEnabled;
+            try { localStorage.setItem('embervile_solar_skin_enabled_v1', this.solarSkinEnabled ? '1' : '0'); } catch {}
+          }
+          this.player.solarSkinActive = this.solarSkinUnlocked && this.solarSkinEnabled;
+          this.personalBestStage = Math.max(1, Math.round(Number(sd.bestStage) || 1));
+          this.personalBestScore = Math.max(0, Math.round(Number(sd.bestScore) || 0));
+
+          if (this.state === 'START' || this.previousStateBeforeSettings === 'START') {
+            this.pendingCloudRunCarryover = true;
+          }
+
+          this._syncHUD();
+          this._syncSettingsUI();
+          this._renderCommunityBountyUI();
+          if (this.ui.syncCodeStatus) {
+            this.ui.syncCodeStatus.textContent = `Loaded "${row.name || 'Runner'}" (${this.syncCode}) · ${this.coins} Coins · PB Stage ${this.personalBestStage}.`;
+          }
+          return true;
         }
 
         _renderLeaderboardList(listEl, sourceEl, entries, source, highlightEntry = null, noticeEl = null, noticeText = '', noticeTone = 'info') {
@@ -6101,7 +7305,10 @@
         }
 
         _syncStartUI(checkName = true) {
-          this.ui.startSeedLabel.textContent = `Infinite Procedural Platformer · Seed #${this.seed}`;
+          const todayKey = this.leaderboard.getDailyDateKey();
+          const dailySeed = this.leaderboard.computeDailySeed(todayKey);
+          this.ui.startSeedLabel.textContent = `Seed #${this.standardSeed} · Daily (${todayKey}): #${dailySeed}`;
+          this._renderCommunityBountyUI();
           this._renderBountyGrid(this.ui.startBountyGrid, this.ui.startBountyStatus, this.selectedStartBounty, (id) => {
             this.selectedStartBounty = id;
             this._syncStartUI(false);
@@ -6124,6 +7331,10 @@
           this.ui.btnSettingAutoRun.textContent = autoOn ? 'On' : 'Off';
           this.ui.btnSettingAutoRun.classList.toggle('on', autoOn);
           document.body.classList.toggle('manual-move', !autoOn);
+
+          if (this.ui.settingsSyncCode) {
+            this.ui.settingsSyncCode.textContent = this.syncCode;
+          }
         }
 
         _setState(nextState) {
@@ -6149,10 +7360,27 @@
               ? `${this.deathReason} · Stage ${this.stage}`
               : `Fell on Stage ${this.stage} (${this.level.name})`;
             const runScore = this._computeRunScore();
+            this.personalBestStage = Math.max(this.personalBestStage, this.stage);
+            this.personalBestScore = Math.max(this.personalBestScore, runScore);
             this.ui.goScore.textContent = runScore.toLocaleString();
             this.ui.goStage.textContent = this.stage;
             this.ui.goKills.textContent = this.runKills;
             this.ui.goEscapes.textContent = this.runEscapes;
+
+            if (!this.bountySubmittedForRun) {
+              this.bountySubmittedForRun = true;
+              this.leaderboard.incrementGlobalStats({
+                add_mercs: this.runMercs,
+                add_flies: this.runFlies,
+                add_runs: 1
+              }).then((stats) => {
+                this.globalStats = stats;
+                if (stats.solarUnlocked) this.solarSkinUnlocked = true;
+                this._renderCommunityBountyUI();
+              });
+              this._saveCloudProgress();
+            }
+
             if (!this.scoreSubmittedForRun) {
               this.scoreSubmittedForRun = true;
               const callsign = this.leaderboard.normalizeName(this.ui.runnerNameInput?.value || this.ui.startRunnerName?.value || this.leaderboard.getSavedName());
@@ -6164,7 +7392,7 @@
                 this.ui.btnSaveScore.textContent = 'Saving...';
               }
               if (this.ui.goLbNotice) this.ui.goLbNotice.style.display = 'none';
-              this.leaderboard.submitRun(callsign, this.stage, this.runKills, runScore).then((res) => {
+              this._submitCurrentRunToCloud(callsign, this.stage, this.runKills, runScore).then((res) => {
                 if (res.submittedName) {
                   this.lastSubmittedRun.name = res.submittedName;
                   if (this.ui.runnerNameInput) this.ui.runnerNameInput.value = res.submittedName;
@@ -6177,10 +7405,11 @@
                 this._renderLeaderboardList(this.ui.goLbList, this.ui.goLbSource, res.entries, res.source, this.lastSubmittedRun, this.ui.goLbNotice, res.statusText, res.noticeTone);
               });
             } else {
-              this._refreshLeaderboard(this.ui.goLbList, this.ui.goLbSource, this.lastSubmittedRun, this.ui.goLbNotice);
+              this._refreshLeaderboard(this.ui.goLbList, this.ui.goLbSource, this.lastSubmittedRun, this.ui.goLbNotice, this.runMode === 'daily' ? 'daily' : 'global');
             }
           } else if (nextState === 'START') {
             this._syncStartUI();
+            this._refreshGlobalStatsUI();
           }
           this._syncRotatePrompt();
         }
@@ -6333,28 +7562,57 @@
           }
         }
 
-        startNewRun() {
+        startNewRun(mode = 'standard') {
+          this.runMode = mode === 'daily' ? 'daily' : 'standard';
+          if (this.runMode === 'daily') {
+            this.dailyDateKey = this.leaderboard.getDailyDateKey();
+            this.seed = this.leaderboard.computeDailySeed(this.dailyDateKey);
+          } else {
+            this.seed = this.standardSeed;
+          }
+
           this.score = 0;
-          this.coins = 0;
-          this.maxLives = 3;
-          this.lives = 3;
+          if (this.pendingCloudRunCarryover) {
+            this.pendingCloudRunCarryover = false;
+          } else {
+            this.coins = 0;
+            this.maxLives = 3;
+            this.lives = 3;
+            this.player.jetpackJammed = false;
+            this.player.upgrades = { jetpackTier: 0, magnetTier: 0, bootsTier: 0, ammo: 0, maxAmmo: 6 };
+          }
           this.runKills = 0;
+          this.runMercs = 0;
+          this.runFlies = 0;
           this.runEscapes = 0;
           this.deathReason = '';
           this.scoreSubmittedForRun = false;
+          this.bountySubmittedForRun = false;
           this.lastSubmittedRun = null;
           this.pendingUnlocks = [];
           this.announcedMechanics = { enrage: false, modifiers: false, mercs: false, lavaDome: false, flies: false, voidTier: false, blackout: false };
           this.nextStageBounty = this.selectedStartBounty || 'NONE';
-          this.player.jetpackJammed = false;
-          this.player.upgrades = { jetpackTier: 0, magnetTier: 0, bootsTier: 0, ammo: 0, maxAmmo: 6 };
+          this.player.solarSkinActive = this.solarSkinUnlocked && this.solarSkinEnabled;
           this.loadStage(1);
           this._setState('PLAYING');
           this._announceStageStart();
+          if (this.runMode === 'daily') {
+            this.banner.show({
+              kicker: `Daily Challenge · ${this.dailyDateKey}`,
+              title: `Daily Seed #${this.seed}`,
+              sub: 'Identical layout & hazards worldwide for 24h UTC.',
+              tone: 'unlock'
+            });
+          }
         }
 
         loadStage(stageNum) {
           this.stage = stageNum;
+          this.stageElapsedMs = 0;
+          this.stageInputLog = [];
+          this.ghostRunner = null;
+          this.bestGhostClearMs = Infinity;
+          this.deathBeacons = [];
           this.projectiles.length = 0;
           this.enemyFireballs.length = 0;
           this.lavaDroplets.length = 0;
@@ -6371,6 +7629,7 @@
           this.blackoutWarnTimer = 0;
           this.blackoutTimer = 0;
           this.player.noDoubleJumpCurse = bountyId === 'NO_DOUBLE_JUMP';
+          this.player.solarSkinActive = this.solarSkinUnlocked && this.solarSkinEnabled;
           this.player.reset(this.level.spawn.x, this.level.spawn.y);
           this.player.doubleJumpsLeft = this.player.noDoubleJumpCurse ? 0 : 1;
           if (bountyId === 'START_ENRAGED') {
@@ -6380,6 +7639,27 @@
           this.camera.reset(this.player, this.level, this.viewW, this.viewH);
           this.transitionFlash = 0.35;
           this._syncHUD();
+
+          // Async fetch Death Beacons + Fastest Ghost for this stage
+          const deathToken = ++this._deathLoadToken;
+          this.leaderboard.fetchDeathMarkers(stageNum, 15).then((markers) => {
+            if (deathToken !== this._deathLoadToken || !Array.isArray(markers)) return;
+            this.deathBeacons = markers.map((m) => ({
+              wx: Math.max(16, Math.min(this.level.width - 16, (Number(m.x_ratio) || 0) * this.level.width)),
+              wy: Math.max(24, Math.min(this.level.height - 24, (Number(m.y_ratio) || 0.7) * this.level.height)),
+              name: String(m.name || 'Runner').trim().slice(0, 16) || 'Runner',
+              cause: String(m.cause || 'Ruins Hazard').trim().slice(0, 40),
+              tagTimer: 0,
+              cooldown: 0
+            }));
+          });
+
+          const ghostToken = ++this._ghostLoadToken;
+          this.leaderboard.fetchFastestGhost(stageNum).then((ghostRow) => {
+            if (ghostToken !== this._ghostLoadToken || !ghostRow || !Array.isArray(ghostRow.input_log)) return;
+            this.bestGhostClearMs = Math.max(100, Number(ghostRow.clear_ms) || Infinity);
+            this.ghostRunner = new GhostRunner(ghostRow, this.level);
+          });
         }
 
         _openShop() {
@@ -6392,6 +7672,7 @@
           this.shopHasRareGun = Math.random() < 0.38;
           this._renderShop();
           this._setState('SHOP');
+          this._saveCloudProgress();
         }
 
         _renderShop() {
@@ -6556,6 +7837,7 @@
               this.sound.purchase();
               this._syncHUD();
               this._renderShop();
+              this._saveCloudProgress();
             });
             grid.appendChild(card);
           });
@@ -6589,6 +7871,9 @@
           enemy.alive = false;
           enemy.squashTimer = 0.25;
           const p = this.player;
+
+          if (enemy.kind === 'merc') this.runMercs += 1;
+          else if (enemy.kind === 'fly') this.runFlies += 1;
 
           if (enemy.kind === 'slime') {
             const cx = enemy.x + enemy.w * 0.5;
@@ -6631,6 +7916,27 @@
           this._syncHUD();
         }
 
+        _mapDeathCause(reason) {
+          const map = {
+            fireball: 'Merc Fireball',
+            lava: 'Molten Lava',
+            void: 'Void Collapse',
+            fly: 'Swarm Fly',
+            spikes: 'Spike Trap',
+            pit: 'Abyssal Fall',
+            mimic: 'Mimic Ambush',
+            wraith: 'Phase Wraith',
+            slime: 'Ember Core',
+            mini_ember: 'Ember Core',
+            merc: 'Pyro Merc',
+            drone: 'Gravity Drone',
+            enraged: 'Enraged Hunter',
+            sentinel: 'Ruins Sentinel',
+            crawler: 'Ruins Crawler'
+          };
+          return map[reason] || 'Ruins Hazard';
+        }
+
         _damagePlayer(knockDir = 0, fromPit = false, reason = '') {
           if (!fromPit && reason !== 'void' && this.player.invulnTimer > 0) return;
           this.lives = reason === 'void' ? 0 : this.lives - 1;
@@ -6642,10 +7948,24 @@
           this._syncHUD();
 
           if (this.lives <= 0) {
+            const cause = this._mapDeathCause(reason || (fromPit ? 'pit' : ''));
             if (reason === 'void') this.deathReason = 'Consumed by the Creeping Void Wall';
             else if (reason === 'lava') this.deathReason = 'Incinerated in the Lava Dome';
             else if (reason === 'fireball') this.deathReason = 'Blasted by a Pyro Merc';
+            else if (reason === 'fly') this.deathReason = 'Swarmed by an Abyssal Fly';
             else this.deathReason = '';
+
+            const callsign = this.leaderboard.normalizeName(this.ui.runnerNameInput?.value || this.ui.startRunnerName?.value || this.leaderboard.getSavedName());
+            const x_ratio = Math.max(0, Math.min(1, Number(((this.player.x + this.player.w * 0.5) / Math.max(1, this.level.width)).toFixed(4))));
+            const y_ratio = Math.max(0, Math.min(1, Number(((this.player.y + this.player.h * 0.5) / Math.max(1, this.level.height)).toFixed(4))));
+            this.leaderboard.postDeathMarker({
+              stage: this.stage,
+              x_ratio,
+              y_ratio,
+              name: callsign,
+              cause
+            });
+
             this.sound.gameOver();
             this._setState('GAME_OVER');
             return;
@@ -6681,13 +8001,13 @@
 
           if (this.input.justPressed('KeyR') && (this.state === 'GAME_OVER' || this.state === 'PLAYING' || this.state === 'SETTINGS')) {
             this.sound.unlock();
-            this.startNewRun();
+            this.startNewRun(this.runMode);
             return true;
           }
 
           if (this.state === 'START' && (this.input.justPressed('Enter') || this.input.justPressed('Space'))) {
             this.sound.unlock();
-            this.startNewRun();
+            this.startNewRun('standard');
             return true;
           }
 
@@ -6743,16 +8063,47 @@
             }
           }
 
+          this.stageElapsedMs += dt * 1000;
           const prevFuel = p.fuel;
           const prevEmp = p.empFlickerTimer > 0;
           const prevFever = p.feverTimer > 0;
-          p.update(dt, this.input, this.level, this.particles, this.sound, this.camera, this.time, () => this._fireWeapon(), this.autoRun, droneAccelY);
+          p.solarSkinActive = this.solarSkinUnlocked && this.solarSkinEnabled;
+          p.update(
+            dt,
+            this.input,
+            this.level,
+            this.particles,
+            this.sound,
+            this.camera,
+            this.time,
+            () => this._fireWeapon(),
+            this.autoRun,
+            droneAccelY,
+            (action) => {
+              if (this.stageInputLog.length < 1600) {
+                this.stageInputLog.push([Math.round(this.stageElapsedMs), action]);
+              }
+            }
+          );
+          if (this.ghostRunner) {
+            this.ghostRunner.update(dt, this.level);
+          }
           if (p.upgrades.jetpackTier > 0 && Math.abs(p.fuel - prevFuel) > 0.002) {
             const pct = Math.max(0, Math.min(100, (p.fuel / p.maxFuel) * 100));
             this.ui.fuelFill.style.width = `${pct}%`;
           }
           if (prevEmp !== (p.empFlickerTimer > 0) || prevFever !== (p.feverTimer > 0) || p.feverTimer > 0) {
             this._syncHUD();
+          }
+
+          // Death Beacons proximity check & floating tag timers
+          for (const b of this.deathBeacons) {
+            if (b.tagTimer > 0) b.tagTimer = Math.max(0, b.tagTimer - dt);
+            if (b.cooldown > 0) b.cooldown = Math.max(0, b.cooldown - dt);
+            if (b.cooldown <= 0 && Math.hypot(pcx0 - b.wx, pcy0 - b.wy) < 44) {
+              b.tagTimer = 2.6;
+              b.cooldown = 4.5;
+            }
           }
 
           // Bounce / Ricochet Pads & Vertical Boost Walls
@@ -6798,7 +8149,7 @@
           }
 
           if (p.y > this.level.height + 48) {
-            this._damagePlayer(0, true, this.level.isLavaDome ? 'lava' : '');
+            this._damagePlayer(0, true, this.level.isLavaDome ? 'lava' : 'pit');
             if (this.state !== 'PLAYING') return;
           }
 
@@ -6811,7 +8162,7 @@
               if (this.level.grid[r][c] === '^') {
                 if (p.overlapsRect(c * TILE + 5, r * TILE + 15, TILE - 10, TILE - 15)) {
                   const dir = p.x + p.w * 0.5 < c * TILE + TILE * 0.5 ? -1 : 1;
-                  this._damagePlayer(dir, false);
+                  this._damagePlayer(dir, false, 'spikes');
                   if (this.state !== 'PLAYING') return;
                 }
               }
@@ -7044,7 +8395,8 @@
                 this._awardEnemyDefeat(enemy, true);
               } else {
                 const dir = p.x + p.w * 0.5 < enemy.x + enemy.w * 0.5 ? -1 : 1;
-                this._damagePlayer(dir, false);
+                const enemyCause = enemy.enraged && enemy.kind !== 'merc' && enemy.kind !== 'fly' ? 'enraged' : enemy.kind;
+                this._damagePlayer(dir, false, enemyCause);
                 if (this.state !== 'PLAYING') return;
               }
             }
@@ -7118,6 +8470,21 @@
               this.score += Math.round(activeEnraged * 150 * this.activeBounty.scoreMult);
             }
             this.score += Math.round(200 * this.activeBounty.scoreMult);
+            this.personalBestStage = Math.max(this.personalBestStage, this.stage);
+            this.personalBestScore = Math.max(this.personalBestScore, this._computeRunScore());
+
+            const clearMs = Math.max(100, Math.round(this.stageElapsedMs));
+            if (this.stageInputLog.length > 0 && clearMs < this.bestGhostClearMs) {
+              this.bestGhostClearMs = clearMs;
+              const callsign = this.leaderboard.normalizeName(this.ui.runnerNameInput?.value || this.ui.startRunnerName?.value || this.leaderboard.getSavedName());
+              this.leaderboard.upsertGhostRun({
+                stage: this.stage,
+                name: callsign,
+                clear_ms: clearMs,
+                input_log: this.stageInputLog
+              });
+            }
+
             this.sound.levelClear();
             this._syncHUD();
             this._openShop();
@@ -7126,6 +8493,60 @@
 
           this.particles.update(dt);
           this.camera.update(dt, this.player, this.level, this.viewW, this.viewH);
+        }
+
+        _drawDeathBeacons(ctx, cam, drawTagsOnly = false) {
+          if (!this.deathBeacons || this.deathBeacons.length === 0) return;
+          for (const b of this.deathBeacons) {
+            const sx = b.wx - cam.x;
+            const sy = b.wy - cam.y;
+            if (sx < -60 || sx > this.viewW + 60) continue;
+
+            if (!drawTagsOnly) {
+              ctx.save();
+              const pulse = 0.55 + 0.3 * Math.sin(this.time * 4 + b.wx * 0.03);
+              const g = ctx.createRadialGradient(sx, sy, 2, sx, sy, 20);
+              g.addColorStop(0, `rgba(248, 113, 113, ${0.42 * pulse})`);
+              g.addColorStop(0.55, `rgba(251, 146, 60, ${0.2 * pulse})`);
+              g.addColorStop(1, 'rgba(248, 113, 113, 0)');
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(sx, sy, 20, 0, Math.PI * 2);
+              ctx.fill();
+
+              // Subtle glowing skull icon
+              ctx.globalAlpha = 0.78;
+              ctx.fillStyle = '#fecaca';
+              ctx.beginPath();
+              ctx.arc(sx, sy - 2, 5.5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillRect(sx - 3.2, sy + 1.5, 6.4, 3.2);
+              ctx.fillStyle = '#450a0a';
+              ctx.fillRect(sx - 2.6, sy - 3, 1.8, 2);
+              ctx.fillRect(sx + 0.8, sy - 3, 1.8, 2);
+              ctx.restore();
+            } else if (b.tagTimer > 0) {
+              ctx.save();
+              const label = `${b.name} — ${b.cause}`;
+              ctx.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+              const textW = ctx.measureText(label).width;
+              const boxW = textW + 14;
+              const boxX = Math.max(8, Math.min(this.viewW - boxW - 8, sx - boxW * 0.5));
+              const boxY = Math.max(12, sy - 32);
+              ctx.globalAlpha = Math.min(1, b.tagTimer * 1.8);
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+              ctx.strokeStyle = 'rgba(248, 113, 113, 0.7)';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.roundRect(boxX, boxY, boxW, 20, 5);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#fecaca';
+              ctx.textAlign = 'left';
+              ctx.fillText(label, boxX + 7, boxY + 13.5);
+              ctx.restore();
+            }
+          }
         }
 
         _render() {
@@ -7146,6 +8567,7 @@
           }
           for (const cp of this.level.checkpoints) cp.draw(ctx, cam, this.time);
           if (this.level.portal) this.level.portal.draw(ctx, cam, this.time, this.level.theme.portalColor);
+          this._drawDeathBeacons(ctx, cam, false);
           for (const item of this.level.collectibles) item.draw(ctx, cam, this.time);
 
           const isArmored = this.level.modifier.id === 'ARMORED';
@@ -7154,12 +8576,14 @@
           for (const fb of this.enemyFireballs) fb.draw(ctx, cam, this.time);
           for (const d of this.lavaDroplets) d.draw(ctx, cam, this.time);
 
+          if (this.ghostRunner) this.ghostRunner.draw(ctx, cam, this.time);
           this.player.draw(ctx, cam, this.time);
           this.particles.draw(ctx, cam);
           this.renderer.drawLava(cam, this.level, this.time, this.viewW, this.viewH);
 
           if (this.state === 'PLAYING') {
             this.renderer.drawBlackoutOverlay(cam, this.level, this, this.level.enemies, this.level.bouncePads || [], this.time, this.viewW, this.viewH);
+            this._drawDeathBeacons(ctx, cam, true);
             this.renderer.drawHunterWarnings(cam, this.level.enemies, this.time, this.viewW, this.viewH);
             this.renderer.drawEndgameEffects(cam, this.level, this, this.time, this.viewW, this.viewH);
           }
